@@ -1,0 +1,67 @@
+{
+ "generated_at": "2026-12-02 09:37:59",
+ "source": "历史回放（技术面子模型）· 非重叠样本诊断",
+ "note": "重叠样本的覆盖率/命中率因自相关而置信度虚高；本表用间隔 h 取样的非重叠样本重算，仅作诊断披露，不是真实预测成绩，也不参与 z80/z95 校准。",
+ "horizons": {
+  "1": {
+   "overlap_samples": 1139,
+   "nonoverlap_samples": 1139,
+   "overlap_factor": 1.0,
+   "overlap_cover80": 0.8112,
+   "overlap_cover95": 0.8806,
+   "overlap_brier": 0.2903,
+   "overlap_hit_rate": 0.5294,
+   "nonoverlap_cover80": 0.8112,
+   "nonoverlap_cover95": 0.8806,
+   "nonoverlap_brier": 0.2903,
+   "nonoverlap_hit_rate": 0.5294,
+   "nonoverlap_mae": 0.896,
+   "nonoverlap_rmse": 1.2541
+  },
+  "3": {
+   "overlap_samples": 1137,
+   "nonoverlap_samples": 379,
+   "overlap_factor": 3.0,
+   "overlap_cover80": 0.7872,
+   "overlap_cover95": 0.8707,
+   "overlap_brier": 0.2905,
+   "overlap_hit_rate": 0.5462,
+   "nonoverlap_cover80": 0.7784,
+   "nonoverlap_cover95": 0.8522,
+   "nonoverlap_brier": 0.2894,
+   "nonoverlap_hit_rate": 0.5383,
+   "nonoverlap_mae": 1.6248,
+   "nonoverlap_rmse": 2.201
+  },
+  "7": {
+   "overlap_samples": 1133,
+   "nonoverlap_samples": 162,
+   "overlap_factor": 6.99,
+   "overlap_cover80": 0.7846,
+   "overlap_cover95": 0.8685,
+   "overlap_brier": 0.3014,
+   "overlap_hit_rate": 0.541,
+   "nonoverlap_cover80": 0.7716,
+   "nonoverlap_cover95": 0.8951,
+   "nonoverlap_brier": 0.3009,
+   "nonoverlap_hit_rate": 0.5432,
+   "nonoverlap_mae": 2.485,
+   "nonoverlap_rmse": 3.1827
+  },
+  "30": {
+   "overlap_samples": 1110,
+   "nonoverlap_samples": 37,
+   "overlap_factor": 30.0,
+   "overlap_cover80": 0.718,
+   "overlap_cover95": 0.8423,
+   "overlap_brier": 0.3274,
+   "overlap_hit_rate": 0.5703,
+   "nonoverlap_cover80": 0.8108,
+   "nonoverlap_cover95": 0.8378,
+   "nonoverlap_brier": 0.3346,
+   "nonoverlap_hit_rate": 0.5405,
+   "nonoverlap_mae": 5.3283,
+   "nonoverlap_rmse": 7.3088
+  }
+ }
+}

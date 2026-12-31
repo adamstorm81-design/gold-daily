@@ -1,0 +1,1251 @@
+{
+  "z80": 1.43,
+  "z95": 2.33,
+  "source": "backtest_calibrated",
+  "calibrated": true,
+  "samples": 1110,
+  "note": "由历史回放实际覆盖率校准；黄金肥尾，区间较理论值调整",
+  "prob_calibrated": true,
+  "up_base": 0.572,
+  "down_base": 0.201,
+  "flat_base": 0.228,
+  "tilt_scale": 0.35,
+  "prob_bases_by_horizon": {
+    "1": {
+      "up": 0.388,
+      "down": 0.312,
+      "flat": 0.3
+    },
+    "3": {
+      "up": 0.418,
+      "down": 0.321,
+      "flat": 0.261
+    },
+    "7": {
+      "up": 0.453,
+      "down": 0.286,
+      "flat": 0.261
+    },
+    "30": {
+      "up": 0.572,
+      "down": 0.201,
+      "flat": 0.228
+    }
+  },
+  "by_horizon_z": {
+    "h1": {
+      "z80": 1.24,
+      "z95": 2.12,
+      "cover80_before": 0.8121,
+      "cover95_before": 0.9289,
+      "cover80_after": 0.7998,
+      "cover95_after": 0.9421,
+      "fit_scope": {
+        "z_fit_on": "train_only_purged",
+        "raw_train_samples": 797,
+        "train_samples": 796,
+        "test_samples": 342,
+        "purged_n": 1,
+        "test_start_date": "2025-08-11",
+        "label_leak_after_purge": false,
+        "fit_start_date": "2022-07-08",
+        "fit_end_date": "2025-08-07",
+        "fit_rule": "Purged Time Split：先按时间70/30切分，再剔除到期日>=检验起点的训练样本；z80/z95/prob_bases 只用 purge 后训练集",
+        "train_cover95": 0.9497,
+        "test_cover95_independent": 0.924,
+        "test_used_in_fit": false,
+        "data_sha256": "sha256:b0a91a5c16668408"
+      },
+      "z80_before_purge": 1.25,
+      "z95_before_purge": 2.12,
+      "purge": {
+        "rule": "训练样本实际到期日 < 检验集首个预测日；到期日>=检验起点的训练样本全部剔除",
+        "split_date": "2025-08-08",
+        "test_start_date": "2025-08-11",
+        "raw_train_n": 797,
+        "train_n": 796,
+        "purged_n": 1,
+        "purged_samples": [
+          {
+            "prediction_date": "2025-08-08",
+            "expiry_date": "2025-08-11"
+          }
+        ],
+        "label_leak_after_purge": false,
+        "raw_train_hash": "sha256:a22aacb1f143a023"
+      },
+      "full_replay_diagnostic": {
+        "z80": 1.24,
+        "z95": 2.27,
+        "source": "full_replay_diagnostic",
+        "fit_range": [
+          "2022-07-08",
+          "2026-12-04"
+        ],
+        "sample_count": 1139,
+        "data_sha256": "sha256:bb32906046bd2638",
+        "cover80_in_sample": 0.7998,
+        "cover95_in_sample": 0.9508,
+        "status": "in_sample_diagnostic_not_independent_test",
+        "note": "全部回放样本拟合所得，仅作样本内回放诊断；不得称为检验集独立结果，也不得覆盖 train_only 冻结参数。"
+      }
+    },
+    "h3": {
+      "z80": 1.31,
+      "z95": 2.27,
+      "cover80_before": 0.7863,
+      "cover95_before": 0.9164,
+      "cover80_after": 0.7933,
+      "cover95_after": 0.9393,
+      "fit_scope": {
+        "z_fit_on": "train_only_purged",
+        "raw_train_samples": 795,
+        "train_samples": 792,
+        "test_samples": 342,
+        "purged_n": 3,
+        "test_start_date": "2025-08-07",
+        "label_leak_after_purge": false,
+        "fit_start_date": "2022-07-08",
+        "fit_end_date": "2025-08-01",
+        "fit_rule": "Purged Time Split：先按时间70/30切分，再剔除到期日>=检验起点的训练样本；z80/z95/prob_bases 只用 purge 后训练集",
+        "train_cover95": 0.9495,
+        "test_cover95_independent": 0.9152,
+        "test_used_in_fit": false,
+        "data_sha256": "sha256:f87091081d0212cf"
+      },
+      "z80_before_purge": 1.28,
+      "z95_before_purge": 2.27,
+      "purge": {
+        "rule": "训练样本实际到期日 < 检验集首个预测日；到期日>=检验起点的训练样本全部剔除",
+        "split_date": "2025-08-06",
+        "test_start_date": "2025-08-07",
+        "raw_train_n": 795,
+        "train_n": 792,
+        "purged_n": 3,
+        "purged_samples": [
+          {
+            "prediction_date": "2025-08-04",
+            "expiry_date": "2025-08-07"
+          },
+          {
+            "prediction_date": "2025-08-05",
+            "expiry_date": "2025-08-08"
+          },
+          {
+            "prediction_date": "2025-08-06",
+            "expiry_date": "2025-08-11"
+          }
+        ],
+        "label_leak_after_purge": false,
+        "raw_train_hash": "sha256:87ae8c36139de29d"
+      },
+      "full_replay_diagnostic": {
+        "z80": 1.34,
+        "z95": 2.38,
+        "source": "full_replay_diagnostic",
+        "fit_range": [
+          "2022-07-08",
+          "2026-12-02"
+        ],
+        "sample_count": 1137,
+        "data_sha256": "sha256:a83c17a0ff37c8dd",
+        "cover80_in_sample": 0.7986,
+        "cover95_in_sample": 0.949,
+        "status": "in_sample_diagnostic_not_independent_test",
+        "note": "全部回放样本拟合所得，仅作样本内回放诊断；不得称为检验集独立结果，也不得覆盖 train_only 冻结参数。"
+      }
+    },
+    "h7": {
+      "z80": 1.29,
+      "z95": 2.45,
+      "cover80_before": 0.7838,
+      "cover95_before": 0.9126,
+      "cover80_after": 0.7873,
+      "cover95_after": 0.9435,
+      "fit_scope": {
+        "z_fit_on": "train_only_purged",
+        "raw_train_samples": 793,
+        "train_samples": 786,
+        "test_samples": 340,
+        "purged_n": 7,
+        "test_start_date": "2025-08-05",
+        "label_leak_after_purge": false,
+        "fit_start_date": "2022-07-08",
+        "fit_end_date": "2025-07-24",
+        "fit_rule": "Purged Time Split：先按时间70/30切分，再剔除到期日>=检验起点的训练样本；z80/z95/prob_bases 只用 purge 后训练集",
+        "train_cover95": 0.9504,
+        "test_cover95_independent": 0.9265,
+        "test_used_in_fit": false,
+        "data_sha256": "sha256:f811e2f64b669aac"
+      },
+      "z80_before_purge": 1.29,
+      "z95_before_purge": 2.44,
+      "purge": {
+        "rule": "训练样本实际到期日 < 检验集首个预测日；到期日>=检验起点的训练样本全部剔除",
+        "split_date": "2025-08-04",
+        "test_start_date": "2025-08-05",
+        "raw_train_n": 793,
+        "train_n": 786,
+        "purged_n": 7,
+        "purged_samples": [
+          {
+            "prediction_date": "2025-07-25",
+            "expiry_date": "2025-08-05"
+          },
+          {
+            "prediction_date": "2025-07-28",
+            "expiry_date": "2025-08-06"
+          },
+          {
+            "prediction_date": "2025-07-29",
+            "expiry_date": "2025-08-07"
+          },
+          {
+            "prediction_date": "2025-07-30",
+            "expiry_date": "2025-08-08"
+          },
+          {
+            "prediction_date": "2025-07-31",
+            "expiry_date": "2025-08-11"
+          },
+          {
+            "prediction_date": "2025-08-01",
+            "expiry_date": "2025-08-12"
+          },
+          {
+            "prediction_date": "2025-08-04",
+            "expiry_date": "2025-08-13"
+          }
+        ],
+        "label_leak_after_purge": false,
+        "raw_train_hash": "sha256:e2218a6b65317686"
+      },
+      "full_replay_diagnostic": {
+        "z80": 1.34,
+        "z95": 2.61,
+        "source": "full_replay_diagnostic",
+        "fit_range": [
+          "2022-07-08",
+          "2026-11-26"
+        ],
+        "sample_count": 1133,
+        "data_sha256": "sha256:98e2e9ec6f432d09",
+        "cover80_in_sample": 0.7979,
+        "cover95_in_sample": 0.9506,
+        "status": "in_sample_diagnostic_not_independent_test",
+        "note": "全部回放样本拟合所得，仅作样本内回放诊断；不得称为检验集独立结果，也不得覆盖 train_only 冻结参数。"
+      }
+    },
+    "h30": {
+      "z80": 1.43,
+      "z95": 2.33,
+      "cover80_before": 0.718,
+      "cover95_before": 0.8982,
+      "cover80_after": 0.7766,
+      "cover95_after": 0.9405,
+      "fit_scope": {
+        "z_fit_on": "train_only_purged",
+        "raw_train_samples": 777,
+        "train_samples": 747,
+        "test_samples": 333,
+        "purged_n": 30,
+        "test_start_date": "2025-07-14",
+        "label_leak_after_purge": false,
+        "fit_start_date": "2022-07-08",
+        "fit_end_date": "2025-05-30",
+        "fit_rule": "Purged Time Split：先按时间70/30切分，再剔除到期日>=检验起点的训练样本；z80/z95/prob_bases 只用 purge 后训练集",
+        "train_cover95": 0.9505,
+        "test_cover95_independent": 0.9129,
+        "test_used_in_fit": false,
+        "data_sha256": "sha256:2e4d68ccbe5eec0e"
+      },
+      "z80_before_purge": 1.42,
+      "z95_before_purge": 2.31,
+      "purge": {
+        "rule": "训练样本实际到期日 < 检验集首个预测日；到期日>=检验起点的训练样本全部剔除",
+        "split_date": "2025-07-11",
+        "test_start_date": "2025-07-14",
+        "raw_train_n": 777,
+        "train_n": 747,
+        "purged_n": 30,
+        "purged_samples": [
+          {
+            "prediction_date": "2025-06-02",
+            "expiry_date": "2025-07-14"
+          },
+          {
+            "prediction_date": "2025-06-03",
+            "expiry_date": "2025-07-15"
+          },
+          {
+            "prediction_date": "2025-06-04",
+            "expiry_date": "2025-07-16"
+          },
+          {
+            "prediction_date": "2025-06-05",
+            "expiry_date": "2025-07-17"
+          },
+          {
+            "prediction_date": "2025-06-06",
+            "expiry_date": "2025-07-18"
+          },
+          {
+            "prediction_date": "2025-06-09",
+            "expiry_date": "2025-07-21"
+          },
+          {
+            "prediction_date": "2025-06-10",
+            "expiry_date": "2025-07-22"
+          },
+          {
+            "prediction_date": "2025-06-11",
+            "expiry_date": "2025-07-23"
+          },
+          {
+            "prediction_date": "2025-06-12",
+            "expiry_date": "2025-07-24"
+          },
+          {
+            "prediction_date": "2025-06-13",
+            "expiry_date": "2025-07-25"
+          },
+          {
+            "prediction_date": "2025-06-16",
+            "expiry_date": "2025-07-28"
+          },
+          {
+            "prediction_date": "2025-06-17",
+            "expiry_date": "2025-07-29"
+          },
+          {
+            "prediction_date": "2025-06-18",
+            "expiry_date": "2025-07-30"
+          },
+          {
+            "prediction_date": "2025-06-19",
+            "expiry_date": "2025-07-31"
+          },
+          {
+            "prediction_date": "2025-06-20",
+            "expiry_date": "2025-08-01"
+          },
+          {
+            "prediction_date": "2025-06-23",
+            "expiry_date": "2025-08-04"
+          },
+          {
+            "prediction_date": "2025-06-24",
+            "expiry_date": "2025-08-05"
+          },
+          {
+            "prediction_date": "2025-06-25",
+            "expiry_date": "2025-08-06"
+          },
+          {
+            "prediction_date": "2025-06-26",
+            "expiry_date": "2025-08-07"
+          },
+          {
+            "prediction_date": "2025-06-27",
+            "expiry_date": "2025-08-08"
+          },
+          {
+            "prediction_date": "2025-06-30",
+            "expiry_date": "2025-08-11"
+          },
+          {
+            "prediction_date": "2025-07-01",
+            "expiry_date": "2025-08-12"
+          },
+          {
+            "prediction_date": "2025-07-02",
+            "expiry_date": "2025-08-13"
+          },
+          {
+            "prediction_date": "2025-07-03",
+            "expiry_date": "2025-08-14"
+          },
+          {
+            "prediction_date": "2025-07-04",
+            "expiry_date": "2025-08-15"
+          },
+          {
+            "prediction_date": "2025-07-07",
+            "expiry_date": "2025-08-18"
+          },
+          {
+            "prediction_date": "2025-07-08",
+            "expiry_date": "2025-08-19"
+          },
+          {
+            "prediction_date": "2025-07-09",
+            "expiry_date": "2025-08-20"
+          },
+          {
+            "prediction_date": "2025-07-10",
+            "expiry_date": "2025-08-21"
+          },
+          {
+            "prediction_date": "2025-07-11",
+            "expiry_date": "2025-08-22"
+          }
+        ],
+        "label_leak_after_purge": false,
+        "raw_train_hash": "sha256:476684950331a133"
+      },
+      "full_replay_diagnostic": {
+        "z80": 1.48,
+        "z95": 2.47,
+        "source": "full_replay_diagnostic",
+        "fit_range": [
+          "2022-07-08",
+          "2026-10-26"
+        ],
+        "sample_count": 1110,
+        "data_sha256": "sha256:fb3d81aa295751fb",
+        "cover80_in_sample": 0.7982,
+        "cover95_in_sample": 0.9505,
+        "status": "in_sample_diagnostic_not_independent_test",
+        "note": "全部回放样本拟合所得，仅作样本内回放诊断；不得称为检验集独立结果，也不得覆盖 train_only 冻结参数。"
+      }
+    }
+  },
+  "theory_z": {
+    "p50": 0.6745,
+    "p80": 1.2816,
+    "p90": 1.6449,
+    "p95": 1.96,
+    "note": "双侧理论正态分位；1.6449=双侧90%/单侧95%，双侧95%=1.9600。校准 z 见 by_horizon_z，二者不可混用。"
+  },
+  "purge_summary": {
+    "h1": {
+      "raw_train_n": 797,
+      "purged_train_n": 796,
+      "purged_n": 1,
+      "test_start_date": "2025-08-11",
+      "label_leak_after_purge": false
+    },
+    "h3": {
+      "raw_train_n": 795,
+      "purged_train_n": 792,
+      "purged_n": 3,
+      "test_start_date": "2025-08-07",
+      "label_leak_after_purge": false
+    },
+    "h7": {
+      "raw_train_n": 793,
+      "purged_train_n": 786,
+      "purged_n": 7,
+      "test_start_date": "2025-08-05",
+      "label_leak_after_purge": false
+    },
+    "h30": {
+      "raw_train_n": 777,
+      "purged_train_n": 747,
+      "purged_n": 30,
+      "test_start_date": "2025-07-14",
+      "label_leak_after_purge": false
+    }
+  },
+  "freeze_proof": {
+    "frozen_params_version": "fp-e20912ea59d5",
+    "frozen_at": "2026-12-07T17:35:52",
+    "test_evaluation_started_at": "2026-12-07T17:35:52",
+    "sequence_ok": true,
+    "fit_end_date": "2025-05-30",
+    "test_start_date": "2025-07-14",
+    "test_used_in_fit": false,
+    "note": "全部 z / prob_bases 参数在 Purged 训练集上拟合后冻结，检验集仅在冻结之后用于评估；修改检验集不得反向改变任何冻结参数。"
+  },
+  "param_trace": {
+    "h1": {
+      "data_range": [
+        "2022-07-08",
+        "2025-08-07"
+      ],
+      "data_sha256": "sha256:b0a91a5c16668408",
+      "sample_count": 796,
+      "z80": {
+        "version": "fp-e20912ea59d5",
+        "value": 1.24,
+        "fit_range": [
+          "2022-07-08",
+          "2025-08-07"
+        ],
+        "sample_count": 796,
+        "data_sha256": "sha256:b0a91a5c16668408",
+        "source": "train_only",
+        "sha256": "sha256:08a331c0acf5bf1c",
+        "fingerprint": "sha256:ebb4c9f316cdf1ee",
+        "recompute_rule": "fit_z(train_s,0.80) 仅用 data_sha256 对应训练样本"
+      },
+      "z95": {
+        "version": "fp-e20912ea59d5",
+        "value": 2.12,
+        "fit_range": [
+          "2022-07-08",
+          "2025-08-07"
+        ],
+        "sample_count": 796,
+        "data_sha256": "sha256:b0a91a5c16668408",
+        "source": "train_only",
+        "sha256": "sha256:08503730350468af",
+        "fingerprint": "sha256:069cf991743825d0",
+        "recompute_rule": "fit_z(train_s,0.95) 仅用 data_sha256 对应训练样本"
+      },
+      "prob_bases": {
+        "version": "fp-e20912ea59d5",
+        "value": {
+          "up": 0.388,
+          "down": 0.312,
+          "flat": 0.3
+        },
+        "fit_range": [
+          "2022-07-08",
+          "2025-08-07"
+        ],
+        "sample_count": 796,
+        "data_sha256": "sha256:b0a91a5c16668408",
+        "source": "train_only",
+        "sha256": "sha256:5322f5f0dfe445c9",
+        "fingerprint": "sha256:f246378bdfa900cf",
+        "recompute_rule": "按 ret 分布统计，仅用 data_sha256 对应训练样本"
+      },
+      "z95_full_replay_diagnostic": {
+        "version": "fp-e20912ea59d5",
+        "value": 2.27,
+        "fit_range": [
+          "2022-07-08",
+          "2026-12-04"
+        ],
+        "sample_count": 1139,
+        "data_sha256": "sha256:bb32906046bd2638",
+        "source": "full_replay_diagnostic",
+        "sha256": "sha256:ce09f20796d09b18",
+        "fingerprint": "sha256:688cca51788aa2aa",
+        "recompute_rule": "fit_z(full_replay,0.95) 仅作样本内诊断，禁止用于检验结论",
+        "status": "in_sample_diagnostic_not_independent_test"
+      },
+      "all_fitted_params": {
+        "params": {
+          "z80_train_only": 1.24,
+          "z95_train_only": 2.12,
+          "prob_bases_train_only": {
+            "up": 0.388,
+            "down": 0.312,
+            "flat": 0.3
+          },
+          "z80_full_replay_diagnostic": 1.24,
+          "z95_full_replay_diagnostic": 2.27
+        },
+        "fingerprint": "sha256:eaa45750fa058139",
+        "covers": [
+          "z80_train_only",
+          "z95_train_only",
+          "prob_bases_train_only",
+          "z80_full_replay_diagnostic",
+          "z95_full_replay_diagnostic"
+        ],
+        "source": "train_only_purged + full_replay_diagnostic(separate)",
+        "note": "train_only 参数用于正式预测；full_replay_diagnostic 仅样本内诊断。任一拟合参数或数据范围变化，完整指纹即变化。"
+      },
+      "purge_before": {
+        "sample_count": 797,
+        "params": {
+          "z80": 1.25,
+          "z95": 2.12,
+          "prob_bases": {
+            "up": 0.388,
+            "down": 0.312,
+            "flat": 0.3
+          }
+        },
+        "fingerprint": "sha256:d685bff4f733cd6c",
+        "scores": {
+          "hit_rate": 0.5282,
+          "cover80": 0.813,
+          "cover95": 0.9348,
+          "brier": 0.2888
+        }
+      },
+      "purge_after": {
+        "sample_count": 796,
+        "params": {
+          "z80": 1.24,
+          "z95": 2.12,
+          "prob_bases": {
+            "up": 0.388,
+            "down": 0.312,
+            "flat": 0.3
+          }
+        },
+        "fingerprint": "sha256:d70c5be1b775178d",
+        "scores": {
+          "hit_rate": 0.5289,
+          "cover80": 0.8141,
+          "cover95": 0.9347,
+          "brier": 0.289
+        }
+      },
+      "purge": {
+        "rule": "训练样本实际到期日 < 检验集首个预测日；到期日>=检验起点的训练样本全部剔除",
+        "split_date": "2025-08-08",
+        "test_start_date": "2025-08-11",
+        "raw_train_n": 797,
+        "train_n": 796,
+        "purged_n": 1,
+        "purged_samples": [
+          {
+            "prediction_date": "2025-08-08",
+            "expiry_date": "2025-08-11"
+          }
+        ],
+        "label_leak_after_purge": false,
+        "raw_train_hash": "sha256:a22aacb1f143a023"
+      }
+    },
+    "h3": {
+      "data_range": [
+        "2022-07-08",
+        "2025-08-01"
+      ],
+      "data_sha256": "sha256:f87091081d0212cf",
+      "sample_count": 792,
+      "z80": {
+        "version": "fp-e20912ea59d5",
+        "value": 1.31,
+        "fit_range": [
+          "2022-07-08",
+          "2025-08-01"
+        ],
+        "sample_count": 792,
+        "data_sha256": "sha256:f87091081d0212cf",
+        "source": "train_only",
+        "sha256": "sha256:a03adfd730e298c6",
+        "fingerprint": "sha256:48ad3e95a9a14e1f",
+        "recompute_rule": "fit_z(train_s,0.80) 仅用 data_sha256 对应训练样本"
+      },
+      "z95": {
+        "version": "fp-e20912ea59d5",
+        "value": 2.27,
+        "fit_range": [
+          "2022-07-08",
+          "2025-08-01"
+        ],
+        "sample_count": 792,
+        "data_sha256": "sha256:f87091081d0212cf",
+        "source": "train_only",
+        "sha256": "sha256:23248cc927dfb3b8",
+        "fingerprint": "sha256:40c8dae7a3f7972d",
+        "recompute_rule": "fit_z(train_s,0.95) 仅用 data_sha256 对应训练样本"
+      },
+      "prob_bases": {
+        "version": "fp-e20912ea59d5",
+        "value": {
+          "up": 0.418,
+          "down": 0.321,
+          "flat": 0.261
+        },
+        "fit_range": [
+          "2022-07-08",
+          "2025-08-01"
+        ],
+        "sample_count": 792,
+        "data_sha256": "sha256:f87091081d0212cf",
+        "source": "train_only",
+        "sha256": "sha256:e45177181cc1e7c9",
+        "fingerprint": "sha256:02f544a61618dd36",
+        "recompute_rule": "按 ret 分布统计，仅用 data_sha256 对应训练样本"
+      },
+      "z95_full_replay_diagnostic": {
+        "version": "fp-e20912ea59d5",
+        "value": 2.38,
+        "fit_range": [
+          "2022-07-08",
+          "2026-12-02"
+        ],
+        "sample_count": 1137,
+        "data_sha256": "sha256:a83c17a0ff37c8dd",
+        "source": "full_replay_diagnostic",
+        "sha256": "sha256:8592fb29ccaa5f5c",
+        "fingerprint": "sha256:cc1b36fec95cfe2a",
+        "recompute_rule": "fit_z(full_replay,0.95) 仅作样本内诊断，禁止用于检验结论",
+        "status": "in_sample_diagnostic_not_independent_test"
+      },
+      "all_fitted_params": {
+        "params": {
+          "z80_train_only": 1.31,
+          "z95_train_only": 2.27,
+          "prob_bases_train_only": {
+            "up": 0.418,
+            "down": 0.321,
+            "flat": 0.261
+          },
+          "z80_full_replay_diagnostic": 1.34,
+          "z95_full_replay_diagnostic": 2.38
+        },
+        "fingerprint": "sha256:a1ddb7d20c8a210d",
+        "covers": [
+          "z80_train_only",
+          "z95_train_only",
+          "prob_bases_train_only",
+          "z80_full_replay_diagnostic",
+          "z95_full_replay_diagnostic"
+        ],
+        "source": "train_only_purged + full_replay_diagnostic(separate)",
+        "note": "train_only 参数用于正式预测；full_replay_diagnostic 仅样本内诊断。任一拟合参数或数据范围变化，完整指纹即变化。"
+      },
+      "purge_before": {
+        "sample_count": 795,
+        "params": {
+          "z80": 1.28,
+          "z95": 2.27,
+          "prob_bases": {
+            "up": 0.418,
+            "down": 0.321,
+            "flat": 0.262
+          }
+        },
+        "fingerprint": "sha256:1b6f653a29e3abcf",
+        "scores": {
+          "hit_rate": 0.5208,
+          "cover80": 0.7975,
+          "cover95": 0.927,
+          "brier": 0.2925
+        }
+      },
+      "purge_after": {
+        "sample_count": 792,
+        "params": {
+          "z80": 1.31,
+          "z95": 2.27,
+          "prob_bases": {
+            "up": 0.418,
+            "down": 0.321,
+            "flat": 0.261
+          }
+        },
+        "fingerprint": "sha256:1af0546bd6a8dd7e",
+        "scores": {
+          "hit_rate": 0.5202,
+          "cover80": 0.7967,
+          "cover95": 0.9268,
+          "brier": 0.2924
+        }
+      },
+      "purge": {
+        "rule": "训练样本实际到期日 < 检验集首个预测日；到期日>=检验起点的训练样本全部剔除",
+        "split_date": "2025-08-06",
+        "test_start_date": "2025-08-07",
+        "raw_train_n": 795,
+        "train_n": 792,
+        "purged_n": 3,
+        "purged_samples": [
+          {
+            "prediction_date": "2025-08-04",
+            "expiry_date": "2025-08-07"
+          },
+          {
+            "prediction_date": "2025-08-05",
+            "expiry_date": "2025-08-08"
+          },
+          {
+            "prediction_date": "2025-08-06",
+            "expiry_date": "2025-08-11"
+          }
+        ],
+        "label_leak_after_purge": false,
+        "raw_train_hash": "sha256:87ae8c36139de29d"
+      }
+    },
+    "h7": {
+      "data_range": [
+        "2022-07-08",
+        "2025-07-24"
+      ],
+      "data_sha256": "sha256:f811e2f64b669aac",
+      "sample_count": 786,
+      "z80": {
+        "version": "fp-e20912ea59d5",
+        "value": 1.29,
+        "fit_range": [
+          "2022-07-08",
+          "2025-07-24"
+        ],
+        "sample_count": 786,
+        "data_sha256": "sha256:f811e2f64b669aac",
+        "source": "train_only",
+        "sha256": "sha256:ad7a7f7b9886ac43",
+        "fingerprint": "sha256:f027e831e9840c7f",
+        "recompute_rule": "fit_z(train_s,0.80) 仅用 data_sha256 对应训练样本"
+      },
+      "z95": {
+        "version": "fp-e20912ea59d5",
+        "value": 2.45,
+        "fit_range": [
+          "2022-07-08",
+          "2025-07-24"
+        ],
+        "sample_count": 786,
+        "data_sha256": "sha256:f811e2f64b669aac",
+        "source": "train_only",
+        "sha256": "sha256:29ab932f4d652170",
+        "fingerprint": "sha256:82171a13cce96c58",
+        "recompute_rule": "fit_z(train_s,0.95) 仅用 data_sha256 对应训练样本"
+      },
+      "prob_bases": {
+        "version": "fp-e20912ea59d5",
+        "value": {
+          "up": 0.453,
+          "down": 0.286,
+          "flat": 0.261
+        },
+        "fit_range": [
+          "2022-07-08",
+          "2025-07-24"
+        ],
+        "sample_count": 786,
+        "data_sha256": "sha256:f811e2f64b669aac",
+        "source": "train_only",
+        "sha256": "sha256:c64d41bffd454a95",
+        "fingerprint": "sha256:1a4d998ff279d835",
+        "recompute_rule": "按 ret 分布统计，仅用 data_sha256 对应训练样本"
+      },
+      "z95_full_replay_diagnostic": {
+        "version": "fp-e20912ea59d5",
+        "value": 2.61,
+        "fit_range": [
+          "2022-07-08",
+          "2026-11-26"
+        ],
+        "sample_count": 1133,
+        "data_sha256": "sha256:98e2e9ec6f432d09",
+        "source": "full_replay_diagnostic",
+        "sha256": "sha256:08d52272468af29d",
+        "fingerprint": "sha256:94d6d1b2813e53cc",
+        "recompute_rule": "fit_z(full_replay,0.95) 仅作样本内诊断，禁止用于检验结论",
+        "status": "in_sample_diagnostic_not_independent_test"
+      },
+      "all_fitted_params": {
+        "params": {
+          "z80_train_only": 1.29,
+          "z95_train_only": 2.45,
+          "prob_bases_train_only": {
+            "up": 0.453,
+            "down": 0.286,
+            "flat": 0.261
+          },
+          "z80_full_replay_diagnostic": 1.34,
+          "z95_full_replay_diagnostic": 2.61
+        },
+        "fingerprint": "sha256:40e3d0a621127632",
+        "covers": [
+          "z80_train_only",
+          "z95_train_only",
+          "prob_bases_train_only",
+          "z80_full_replay_diagnostic",
+          "z95_full_replay_diagnostic"
+        ],
+        "source": "train_only_purged + full_replay_diagnostic(separate)",
+        "note": "train_only 参数用于正式预测；full_replay_diagnostic 仅样本内诊断。任一拟合参数或数据范围变化，完整指纹即变化。"
+      },
+      "purge_before": {
+        "sample_count": 793,
+        "params": {
+          "z80": 1.29,
+          "z95": 2.44,
+          "prob_bases": {
+            "up": 0.455,
+            "down": 0.284,
+            "flat": 0.261
+          }
+        },
+        "fingerprint": "sha256:8f89835a7e4d5b07",
+        "scores": {
+          "hit_rate": 0.541,
+          "cover80": 0.7982,
+          "cover95": 0.9218,
+          "brier": 0.3098
+        }
+      },
+      "purge_after": {
+        "sample_count": 786,
+        "params": {
+          "z80": 1.29,
+          "z95": 2.45,
+          "prob_bases": {
+            "up": 0.453,
+            "down": 0.286,
+            "flat": 0.261
+          }
+        },
+        "fingerprint": "sha256:0f411931137d6065",
+        "scores": {
+          "hit_rate": 0.5394,
+          "cover80": 0.7977,
+          "cover95": 0.9211,
+          "brier": 0.3096
+        }
+      },
+      "purge": {
+        "rule": "训练样本实际到期日 < 检验集首个预测日；到期日>=检验起点的训练样本全部剔除",
+        "split_date": "2025-08-04",
+        "test_start_date": "2025-08-05",
+        "raw_train_n": 793,
+        "train_n": 786,
+        "purged_n": 7,
+        "purged_samples": [
+          {
+            "prediction_date": "2025-07-25",
+            "expiry_date": "2025-08-05"
+          },
+          {
+            "prediction_date": "2025-07-28",
+            "expiry_date": "2025-08-06"
+          },
+          {
+            "prediction_date": "2025-07-29",
+            "expiry_date": "2025-08-07"
+          },
+          {
+            "prediction_date": "2025-07-30",
+            "expiry_date": "2025-08-08"
+          },
+          {
+            "prediction_date": "2025-07-31",
+            "expiry_date": "2025-08-11"
+          },
+          {
+            "prediction_date": "2025-08-01",
+            "expiry_date": "2025-08-12"
+          },
+          {
+            "prediction_date": "2025-08-04",
+            "expiry_date": "2025-08-13"
+          }
+        ],
+        "label_leak_after_purge": false,
+        "raw_train_hash": "sha256:e2218a6b65317686"
+      }
+    },
+    "h30": {
+      "data_range": [
+        "2022-07-08",
+        "2025-05-30"
+      ],
+      "data_sha256": "sha256:2e4d68ccbe5eec0e",
+      "sample_count": 747,
+      "z80": {
+        "version": "fp-e20912ea59d5",
+        "value": 1.43,
+        "fit_range": [
+          "2022-07-08",
+          "2025-05-30"
+        ],
+        "sample_count": 747,
+        "data_sha256": "sha256:2e4d68ccbe5eec0e",
+        "source": "train_only",
+        "sha256": "sha256:8bd1eec2fff07b26",
+        "fingerprint": "sha256:49fe6036c993a9d1",
+        "recompute_rule": "fit_z(train_s,0.80) 仅用 data_sha256 对应训练样本"
+      },
+      "z95": {
+        "version": "fp-e20912ea59d5",
+        "value": 2.33,
+        "fit_range": [
+          "2022-07-08",
+          "2025-05-30"
+        ],
+        "sample_count": 747,
+        "data_sha256": "sha256:2e4d68ccbe5eec0e",
+        "source": "train_only",
+        "sha256": "sha256:72ffd391fea95722",
+        "fingerprint": "sha256:b2ddbf9c26815546",
+        "recompute_rule": "fit_z(train_s,0.95) 仅用 data_sha256 对应训练样本"
+      },
+      "prob_bases": {
+        "version": "fp-e20912ea59d5",
+        "value": {
+          "up": 0.572,
+          "down": 0.201,
+          "flat": 0.228
+        },
+        "fit_range": [
+          "2022-07-08",
+          "2025-05-30"
+        ],
+        "sample_count": 747,
+        "data_sha256": "sha256:2e4d68ccbe5eec0e",
+        "source": "train_only",
+        "sha256": "sha256:bcdc9ff7923041a5",
+        "fingerprint": "sha256:3679e8f6c4f0279f",
+        "recompute_rule": "按 ret 分布统计，仅用 data_sha256 对应训练样本"
+      },
+      "z95_full_replay_diagnostic": {
+        "version": "fp-e20912ea59d5",
+        "value": 2.47,
+        "fit_range": [
+          "2022-07-08",
+          "2026-10-26"
+        ],
+        "sample_count": 1110,
+        "data_sha256": "sha256:fb3d81aa295751fb",
+        "source": "full_replay_diagnostic",
+        "sha256": "sha256:7043d7db8b41a96a",
+        "fingerprint": "sha256:d79e017b49e3c872",
+        "recompute_rule": "fit_z(full_replay,0.95) 仅作样本内诊断，禁止用于检验结论",
+        "status": "in_sample_diagnostic_not_independent_test"
+      },
+      "all_fitted_params": {
+        "params": {
+          "z80_train_only": 1.43,
+          "z95_train_only": 2.33,
+          "prob_bases_train_only": {
+            "up": 0.572,
+            "down": 0.201,
+            "flat": 0.228
+          },
+          "z80_full_replay_diagnostic": 1.48,
+          "z95_full_replay_diagnostic": 2.47
+        },
+        "fingerprint": "sha256:4f80a973e1e9fbb1",
+        "covers": [
+          "z80_train_only",
+          "z95_train_only",
+          "prob_bases_train_only",
+          "z80_full_replay_diagnostic",
+          "z95_full_replay_diagnostic"
+        ],
+        "source": "train_only_purged + full_replay_diagnostic(separate)",
+        "note": "train_only 参数用于正式预测；full_replay_diagnostic 仅样本内诊断。任一拟合参数或数据范围变化，完整指纹即变化。"
+      },
+      "purge_before": {
+        "sample_count": 777,
+        "params": {
+          "z80": 1.42,
+          "z95": 2.31,
+          "prob_bases": {
+            "up": 0.556,
+            "down": 0.199,
+            "flat": 0.245
+          }
+        },
+        "fingerprint": "sha256:e1f5f7c3a42dca50",
+        "scores": {
+          "hit_rate": 0.5676,
+          "cover80": 0.7413,
+          "cover95": 0.9151,
+          "brier": 0.3408
+        }
+      },
+      "purge_after": {
+        "sample_count": 747,
+        "params": {
+          "z80": 1.43,
+          "z95": 2.33,
+          "prob_bases": {
+            "up": 0.572,
+            "down": 0.201,
+            "flat": 0.228
+          }
+        },
+        "fingerprint": "sha256:bae8f42fe06eafe1",
+        "scores": {
+          "hit_rate": 0.5689,
+          "cover80": 0.7309,
+          "cover95": 0.9116,
+          "brier": 0.3436
+        }
+      },
+      "purge": {
+        "rule": "训练样本实际到期日 < 检验集首个预测日；到期日>=检验起点的训练样本全部剔除",
+        "split_date": "2025-07-11",
+        "test_start_date": "2025-07-14",
+        "raw_train_n": 777,
+        "train_n": 747,
+        "purged_n": 30,
+        "purged_samples": [
+          {
+            "prediction_date": "2025-06-02",
+            "expiry_date": "2025-07-14"
+          },
+          {
+            "prediction_date": "2025-06-03",
+            "expiry_date": "2025-07-15"
+          },
+          {
+            "prediction_date": "2025-06-04",
+            "expiry_date": "2025-07-16"
+          },
+          {
+            "prediction_date": "2025-06-05",
+            "expiry_date": "2025-07-17"
+          },
+          {
+            "prediction_date": "2025-06-06",
+            "expiry_date": "2025-07-18"
+          },
+          {
+            "prediction_date": "2025-06-09",
+            "expiry_date": "2025-07-21"
+          },
+          {
+            "prediction_date": "2025-06-10",
+            "expiry_date": "2025-07-22"
+          },
+          {
+            "prediction_date": "2025-06-11",
+            "expiry_date": "2025-07-23"
+          },
+          {
+            "prediction_date": "2025-06-12",
+            "expiry_date": "2025-07-24"
+          },
+          {
+            "prediction_date": "2025-06-13",
+            "expiry_date": "2025-07-25"
+          },
+          {
+            "prediction_date": "2025-06-16",
+            "expiry_date": "2025-07-28"
+          },
+          {
+            "prediction_date": "2025-06-17",
+            "expiry_date": "2025-07-29"
+          },
+          {
+            "prediction_date": "2025-06-18",
+            "expiry_date": "2025-07-30"
+          },
+          {
+            "prediction_date": "2025-06-19",
+            "expiry_date": "2025-07-31"
+          },
+          {
+            "prediction_date": "2025-06-20",
+            "expiry_date": "2025-08-01"
+          },
+          {
+            "prediction_date": "2025-06-23",
+            "expiry_date": "2025-08-04"
+          },
+          {
+            "prediction_date": "2025-06-24",
+            "expiry_date": "2025-08-05"
+          },
+          {
+            "prediction_date": "2025-06-25",
+            "expiry_date": "2025-08-06"
+          },
+          {
+            "prediction_date": "2025-06-26",
+            "expiry_date": "2025-08-07"
+          },
+          {
+            "prediction_date": "2025-06-27",
+            "expiry_date": "2025-08-08"
+          },
+          {
+            "prediction_date": "2025-06-30",
+            "expiry_date": "2025-08-11"
+          },
+          {
+            "prediction_date": "2025-07-01",
+            "expiry_date": "2025-08-12"
+          },
+          {
+            "prediction_date": "2025-07-02",
+            "expiry_date": "2025-08-13"
+          },
+          {
+            "prediction_date": "2025-07-03",
+            "expiry_date": "2025-08-14"
+          },
+          {
+            "prediction_date": "2025-07-04",
+            "expiry_date": "2025-08-15"
+          },
+          {
+            "prediction_date": "2025-07-07",
+            "expiry_date": "2025-08-18"
+          },
+          {
+            "prediction_date": "2025-07-08",
+            "expiry_date": "2025-08-19"
+          },
+          {
+            "prediction_date": "2025-07-09",
+            "expiry_date": "2025-08-20"
+          },
+          {
+            "prediction_date": "2025-07-10",
+            "expiry_date": "2025-08-21"
+          },
+          {
+            "prediction_date": "2025-07-11",
+            "expiry_date": "2025-08-22"
+          }
+        ],
+        "label_leak_after_purge": false,
+        "raw_train_hash": "sha256:476684950331a133"
+      }
+    }
+  },
+  "z95_source_separation": {
+    "train_only": {
+      "value": 2.33,
+      "source": "train_only",
+      "fit_range": [
+        "2022-07-08",
+        "2025-05-30"
+      ],
+      "sample_count": 747,
+      "data_sha256": "sha256:2e4d68ccbe5eec0e",
+      "fingerprint": "sha256:b2ddbf9c26815546",
+      "use": "正式预测区间 / 检验集独立评估"
+    },
+    "full_replay_diagnostic": {
+      "value": 2.47,
+      "source": "full_replay_diagnostic",
+      "fit_range": [
+        "2022-07-08",
+        "2026-10-26"
+      ],
+      "sample_count": 1110,
+      "data_sha256": "sha256:fb3d81aa295751fb",
+      "fingerprint": "sha256:d79e017b49e3c872",
+      "use": "样本内回放诊断，不得当作检验成绩"
+    },
+    "note": "两个 z95 数值来源、数据范围、数据哈希与指纹分别记录；全回放拟合结果不进入 train_only 冻结参数，也不进入检验结论。"
+  },
+  "in_sample_diagnostic": true,
+  "in_sample_note": "以上校准 z 与覆盖率为全部回放样本的样本内回放诊断，不是独立检验结果；独立检验只看 train_only 冻结参数在检验集上的表现。",
+  "frozen_params_version": "fp-e20912ea59d5",
+  "frozen_at": "2026-12-07T17:35:52",
+  "param_sources": {
+    "z80": "train_only_purged",
+    "z95": "train_only_purged",
+    "prob_bases": "train_only_purged",
+    "brier_baseline_prior": "fixed_config",
+    "tilt_scale": "fixed_config",
+    "volatility_sig_t": "rolling_asof",
+    "score100": "rolling_asof",
+    "direction_threshold": "fixed_config",
+    "target_band_width": "fixed_config",
+    "scenario_drift": "fixed_config"
+  },
+  "prob_bases_scope": "prob_bases=train_only：从训练集收益分布统计、用于模型方向概率；brier_baseline_prior=fixed_config：Brier 基准对比用的固定先验(0.30/0.32/0.38)，二者用途不同、来源不同，已分离。",
+  "source_meanings": {
+    "train_only": "只用70%训练集拟合；检验集绝不参与",
+    "test_evaluation_only": "只在检验集上评估，不参与任何拟合",
+    "rolling_asof": "每个时点只用该时点及之前的收盘序列，无前视",
+    "fixed_config": "config.py 固定常量，非拟合参数",
+    "brier_baseline_prior": "Brier 基准模型固定先验(0.30/0.32/0.38)，非预测模型参数"
+  },
+  "isolation_statement": {
+    "z_threshold_search": "train_only",
+    "probability_calibration": "train_only",
+    "test_set_use": "test_evaluation_only",
+    "note": "z80/z95 与概率基准只用 70% 训练集拟合后冻结；检验集仅用于独立评估，不参与任何参数拟合；波动率/score100 为 rolling_asof 无前视。"
+  }
+}

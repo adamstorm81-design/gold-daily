@@ -1,0 +1,3238 @@
+{
+  "generated_at": "2026-12-07T17:36:07",
+  "history_bars": 1200,
+  "by_horizon": {
+    "1": {
+      "train": {
+        "samples": 796,
+        "hit_rate": 0.5289,
+        "hit_count": 421,
+        "valid_dir_samples": 796,
+        "direction_label": "pred=+1(看多)/-1(看空)；实际涨=ret>0/跌=ret<0；命中=pred*ret>0；方向阈值=0；neutral_band仅用于三分类Brier落桶",
+        "MAE": 0.7344,
+        "RMSE": 0.975,
+        "cover80": 0.8141,
+        "cover95": 0.9347,
+        "brier": 0.289,
+        "brier_formula": "二元口径(保持历史0.297)：tilt=((50-score100)/50)×0.35；p_up=max(.02,.30−tilt)/Σ；Brier=mean((p_up−1[ret>0])²)",
+        "brier_tri": 0.6732,
+        "brier_baseline": 0.6763,
+        "brier_baseline_probs": {
+          "up": 0.3,
+          "down": 0.32,
+          "flat": 0.38
+        },
+        "brier_better_than_baseline": true,
+        "brier_tri_formula": "对每条样本：p=_triple_probs(score100)；outcome=_bucket(ret,band)；Brier_i=Σ_c(p_c−1[outcome=c])²；Brier_tri=mean(Brier_i)；基准=固定先验(0.30/0.32/0.38)的同式均值",
+        "brier_three_classes": {
+          "labels": [
+            "up",
+            "down",
+            "flat"
+          ],
+          "outcome_counts": {
+            "up": 309,
+            "down": 248,
+            "flat": 239
+          },
+          "pair_rule": "涨=p_up/跌=p_down/震荡=p_flat；|ret|<=band→flat",
+          "per_class": {
+            "up": {
+              "n": 309,
+              "brier": 0.2408,
+              "brier_given_class": 0.6202
+            },
+            "down": {
+              "n": 248,
+              "brier": 0.2176,
+              "brier_given_class": 0.6983
+            },
+            "flat": {
+              "n": 239,
+              "brier": 0.2149,
+              "brier_given_class": 0.7157
+            }
+          }
+        },
+        "probability_calibration_curve": {
+          "target_class": "up",
+          "rule": "按 p_up 分 5 桶(0-0.2/0.2-0.4/0.4-0.6/0.6-0.8/0.8-1.0)，每桶统计平均预测概率与实际涨频率；样本<5的桶标insufficient",
+          "bins": [
+            {
+              "bin": "[0.0,0.2)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.2,0.4)",
+              "n": 726,
+              "mean_pred": 0.3207,
+              "observed_freq": 0.3884,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.4,0.6)",
+              "n": 70,
+              "mean_pred": 0.4192,
+              "observed_freq": 0.3857,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.6,0.8)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.8,1.0)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            }
+          ],
+          "note": "校准曲线基于检验集333条三分类概率；与真实到期样本无关，不得当作真实验证。"
+        },
+        "brier_same_basis": {
+          "same_samples": true,
+          "same_labels": true,
+          "same_formula": true,
+          "n_samples": 796,
+          "label_rule": "outcome=_bucket(ret,band) 三类；模型/固定先验/多数类共用",
+          "formula": "Brier=mean_c(p_c−1[outcome=c])²；三方同式",
+          "model_probs": "p=_triple_probs(score100)",
+          "baseline_fixed_probs": {
+            "up": 0.3,
+            "down": 0.32,
+            "flat": 0.38
+          },
+          "baseline_majority_probs": {
+            "up": 1.0,
+            "down": 0.0,
+            "flat": 0.0
+          },
+          "note": "模型 Brier、固定先验基准、多数类基准在同一批样本上、用同一 outcome 标签与同一公式计算，仅概率来源不同。"
+        },
+        "brier_baseline_majority": 1.2236,
+        "brier_majority_label": "up",
+        "brier_better_than_majority": true,
+        "max_consecutive_errors": 7,
+        "strategy_return_pct": 0.1768
+      },
+      "test": {
+        "samples": 342,
+        "hit_rate": 0.5351,
+        "hit_count": 183,
+        "valid_dir_samples": 342,
+        "direction_label": "pred=+1(看多)/-1(看空)；实际涨=ret>0/跌=ret<0；命中=pred*ret>0；方向阈值=0；neutral_band仅用于三分类Brier落桶",
+        "MAE": 1.2786,
+        "RMSE": 1.7423,
+        "cover80": 0.8099,
+        "cover95": 0.9152,
+        "brier": 0.2954,
+        "brier_formula": "二元口径(保持历史0.297)：tilt=((50-score100)/50)×0.35；p_up=max(.02,.30−tilt)/Σ；Brier=mean((p_up−1[ret>0])²)",
+        "brier_tri": 0.6879,
+        "brier_baseline": 0.6918,
+        "brier_baseline_probs": {
+          "up": 0.3,
+          "down": 0.32,
+          "flat": 0.38
+        },
+        "brier_better_than_baseline": true,
+        "brier_tri_formula": "对每条样本：p=_triple_probs(score100)；outcome=_bucket(ret,band)；Brier_i=Σ_c(p_c−1[outcome=c])²；Brier_tri=mean(Brier_i)；基准=固定先验(0.30/0.32/0.38)的同式均值",
+        "brier_three_classes": {
+          "labels": [
+            "up",
+            "down",
+            "flat"
+          ],
+          "outcome_counts": {
+            "up": 155,
+            "down": 121,
+            "flat": 66
+          },
+          "pair_rule": "涨=p_up/跌=p_down/震荡=p_flat；|ret|<=band→flat",
+          "per_class": {
+            "up": {
+              "n": 155,
+              "brier": 0.2644,
+              "brier_given_class": 0.5834
+            },
+            "down": {
+              "n": 121,
+              "brier": 0.2368,
+              "brier_given_class": 0.6693
+            },
+            "flat": {
+              "n": 66,
+              "brier": 0.1867,
+              "brier_given_class": 0.9674
+            }
+          }
+        },
+        "probability_calibration_curve": {
+          "target_class": "up",
+          "rule": "按 p_up 分 5 桶(0-0.2/0.2-0.4/0.4-0.6/0.6-0.8/0.8-1.0)，每桶统计平均预测概率与实际涨频率；样本<5的桶标insufficient",
+          "bins": [
+            {
+              "bin": "[0.0,0.2)",
+              "n": 3,
+              "mean_pred": 0.1977,
+              "observed_freq": 0.3333,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.2,0.4)",
+              "n": 270,
+              "mean_pred": 0.304,
+              "observed_freq": 0.4481,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.4,0.6)",
+              "n": 69,
+              "mean_pred": 0.4367,
+              "observed_freq": 0.4783,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.6,0.8)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.8,1.0)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            }
+          ],
+          "note": "校准曲线基于检验集333条三分类概率；与真实到期样本无关，不得当作真实验证。"
+        },
+        "brier_same_basis": {
+          "same_samples": true,
+          "same_labels": true,
+          "same_formula": true,
+          "n_samples": 342,
+          "label_rule": "outcome=_bucket(ret,band) 三类；模型/固定先验/多数类共用",
+          "formula": "Brier=mean_c(p_c−1[outcome=c])²；三方同式",
+          "model_probs": "p=_triple_probs(score100)",
+          "baseline_fixed_probs": {
+            "up": 0.3,
+            "down": 0.32,
+            "flat": 0.38
+          },
+          "baseline_majority_probs": {
+            "up": 1.0,
+            "down": 0.0,
+            "flat": 0.0
+          },
+          "note": "模型 Brier、固定先验基准、多数类基准在同一批样本上、用同一 outcome 标签与同一公式计算，仅概率来源不同。"
+        },
+        "brier_baseline_majority": 1.0936,
+        "brier_majority_label": "up",
+        "brier_better_than_majority": true,
+        "max_consecutive_errors": 9,
+        "strategy_return_pct": 0.4655
+      },
+      "all": {
+        "samples": 1139,
+        "hit_rate": 0.5303,
+        "hit_count": 604,
+        "valid_dir_samples": 1139,
+        "direction_label": "pred=+1(看多)/-1(看空)；实际涨=ret>0/跌=ret<0；命中=pred*ret>0；方向阈值=0；neutral_band仅用于三分类Brier落桶",
+        "MAE": 0.8985,
+        "RMSE": 1.2561,
+        "cover80": 0.8121,
+        "cover95": 0.9289,
+        "brier": 0.2908,
+        "brier_formula": "二元口径(保持历史0.297)：tilt=((50-score100)/50)×0.35；p_up=max(.02,.30−tilt)/Σ；Brier=mean((p_up−1[ret>0])²)",
+        "brier_tri": 0.6777,
+        "brier_baseline": 0.681,
+        "brier_baseline_probs": {
+          "up": 0.3,
+          "down": 0.32,
+          "flat": 0.38
+        },
+        "brier_better_than_baseline": true,
+        "brier_tri_formula": "对每条样本：p=_triple_probs(score100)；outcome=_bucket(ret,band)；Brier_i=Σ_c(p_c−1[outcome=c])²；Brier_tri=mean(Brier_i)；基准=固定先验(0.30/0.32/0.38)的同式均值",
+        "brier_three_classes": {
+          "labels": [
+            "up",
+            "down",
+            "flat"
+          ],
+          "outcome_counts": {
+            "up": 464,
+            "down": 370,
+            "flat": 305
+          },
+          "pair_rule": "涨=p_up/跌=p_down/震荡=p_flat；|ret|<=band→flat",
+          "per_class": {
+            "up": {
+              "n": 464,
+              "brier": 0.2478,
+              "brier_given_class": 0.6082
+            },
+            "down": {
+              "n": 370,
+              "brier": 0.2236,
+              "brier_given_class": 0.6883
+            },
+            "flat": {
+              "n": 305,
+              "brier": 0.2064,
+              "brier_given_class": 0.7706
+            }
+          }
+        },
+        "probability_calibration_curve": {
+          "target_class": "up",
+          "rule": "按 p_up 分 5 桶(0-0.2/0.2-0.4/0.4-0.6/0.6-0.8/0.8-1.0)，每桶统计平均预测概率与实际涨频率；样本<5的桶标insufficient",
+          "bins": [
+            {
+              "bin": "[0.0,0.2)",
+              "n": 3,
+              "mean_pred": 0.1977,
+              "observed_freq": 0.3333,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.2,0.4)",
+              "n": 997,
+              "mean_pred": 0.3162,
+              "observed_freq": 0.4042,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.4,0.6)",
+              "n": 139,
+              "mean_pred": 0.4279,
+              "observed_freq": 0.4317,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.6,0.8)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.8,1.0)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            }
+          ],
+          "note": "校准曲线基于检验集333条三分类概率；与真实到期样本无关，不得当作真实验证。"
+        },
+        "brier_same_basis": {
+          "same_samples": true,
+          "same_labels": true,
+          "same_formula": true,
+          "n_samples": 1139,
+          "label_rule": "outcome=_bucket(ret,band) 三类；模型/固定先验/多数类共用",
+          "formula": "Brier=mean_c(p_c−1[outcome=c])²；三方同式",
+          "model_probs": "p=_triple_probs(score100)",
+          "baseline_fixed_probs": {
+            "up": 0.3,
+            "down": 0.32,
+            "flat": 0.38
+          },
+          "baseline_majority_probs": {
+            "up": 1.0,
+            "down": 0.0,
+            "flat": 0.0
+          },
+          "note": "模型 Brier、固定先验基准、多数类基准在同一批样本上、用同一 outcome 标签与同一公式计算，仅概率来源不同。"
+        },
+        "brier_baseline_majority": 1.1853,
+        "brier_majority_label": "up",
+        "brier_better_than_majority": true,
+        "max_consecutive_errors": 9,
+        "strategy_return_pct": 0.6263
+      },
+      "split_date": "2025-08-07",
+      "n_train": 796,
+      "n_test": 342,
+      "purge": {
+        "rule": "训练样本实际到期日 < 检验集首个预测日；到期日>=检验起点的训练样本全部剔除",
+        "split_date": "2025-08-08",
+        "test_start_date": "2025-08-11",
+        "raw_train_n": 797,
+        "train_n": 796,
+        "purged_n": 1,
+        "purged_samples": [
+          {
+            "prediction_date": "2025-08-08",
+            "expiry_date": "2025-08-11"
+          }
+        ],
+        "label_leak_after_purge": false,
+        "raw_train_hash": "sha256:a22aacb1f143a023"
+      },
+      "metrics_before_purge": {
+        "samples": 797,
+        "hit_rate": 0.5282,
+        "hit_count": 421,
+        "valid_dir_samples": 797,
+        "direction_label": "pred=+1(看多)/-1(看空)；实际涨=ret>0/跌=ret<0；命中=pred*ret>0；方向阈值=0；neutral_band仅用于三分类Brier落桶",
+        "MAE": 0.7353,
+        "RMSE": 0.9759,
+        "cover80": 0.813,
+        "cover95": 0.9348,
+        "brier": 0.2888,
+        "brier_formula": "二元口径(保持历史0.297)：tilt=((50-score100)/50)×0.35；p_up=max(.02,.30−tilt)/Σ；Brier=mean((p_up−1[ret>0])²)",
+        "brier_tri": 0.6733,
+        "brier_baseline": 0.6763,
+        "brier_baseline_probs": {
+          "up": 0.3,
+          "down": 0.32,
+          "flat": 0.38
+        },
+        "brier_better_than_baseline": true,
+        "brier_tri_formula": "对每条样本：p=_triple_probs(score100)；outcome=_bucket(ret,band)；Brier_i=Σ_c(p_c−1[outcome=c])²；Brier_tri=mean(Brier_i)；基准=固定先验(0.30/0.32/0.38)的同式均值",
+        "brier_three_classes": {
+          "labels": [
+            "up",
+            "down",
+            "flat"
+          ],
+          "outcome_counts": {
+            "up": 309,
+            "down": 249,
+            "flat": 239
+          },
+          "pair_rule": "涨=p_up/跌=p_down/震荡=p_flat；|ret|<=band→flat",
+          "per_class": {
+            "up": {
+              "n": 309,
+              "brier": 0.2406,
+              "brier_given_class": 0.6206
+            },
+            "down": {
+              "n": 249,
+              "brier": 0.2179,
+              "brier_given_class": 0.6975
+            },
+            "flat": {
+              "n": 239,
+              "brier": 0.2148,
+              "brier_given_class": 0.7163
+            }
+          }
+        },
+        "probability_calibration_curve": {
+          "target_class": "up",
+          "rule": "按 p_up 分 5 桶(0-0.2/0.2-0.4/0.4-0.6/0.6-0.8/0.8-1.0)，每桶统计平均预测概率与实际涨频率；样本<5的桶标insufficient",
+          "bins": [
+            {
+              "bin": "[0.0,0.2)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.2,0.4)",
+              "n": 727,
+              "mean_pred": 0.3207,
+              "observed_freq": 0.3879,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.4,0.6)",
+              "n": 70,
+              "mean_pred": 0.4192,
+              "observed_freq": 0.3857,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.6,0.8)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.8,1.0)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            }
+          ],
+          "note": "校准曲线基于检验集333条三分类概率；与真实到期样本无关，不得当作真实验证。"
+        },
+        "brier_same_basis": {
+          "same_samples": true,
+          "same_labels": true,
+          "same_formula": true,
+          "n_samples": 797,
+          "label_rule": "outcome=_bucket(ret,band) 三类；模型/固定先验/多数类共用",
+          "formula": "Brier=mean_c(p_c−1[outcome=c])²；三方同式",
+          "model_probs": "p=_triple_probs(score100)",
+          "baseline_fixed_probs": {
+            "up": 0.3,
+            "down": 0.32,
+            "flat": 0.38
+          },
+          "baseline_majority_probs": {
+            "up": 1.0,
+            "down": 0.0,
+            "flat": 0.0
+          },
+          "note": "模型 Brier、固定先验基准、多数类基准在同一批样本上、用同一 outcome 标签与同一公式计算，仅概率来源不同。"
+        },
+        "brier_baseline_majority": 1.2246,
+        "brier_majority_label": "up",
+        "brier_better_than_majority": true,
+        "max_consecutive_errors": 7,
+        "strategy_return_pct": 0.1608
+      },
+      "metrics_after_purge": {
+        "samples": 796,
+        "hit_rate": 0.5289,
+        "hit_count": 421,
+        "valid_dir_samples": 796,
+        "direction_label": "pred=+1(看多)/-1(看空)；实际涨=ret>0/跌=ret<0；命中=pred*ret>0；方向阈值=0；neutral_band仅用于三分类Brier落桶",
+        "MAE": 0.7344,
+        "RMSE": 0.975,
+        "cover80": 0.8141,
+        "cover95": 0.9347,
+        "brier": 0.289,
+        "brier_formula": "二元口径(保持历史0.297)：tilt=((50-score100)/50)×0.35；p_up=max(.02,.30−tilt)/Σ；Brier=mean((p_up−1[ret>0])²)",
+        "brier_tri": 0.6732,
+        "brier_baseline": 0.6763,
+        "brier_baseline_probs": {
+          "up": 0.3,
+          "down": 0.32,
+          "flat": 0.38
+        },
+        "brier_better_than_baseline": true,
+        "brier_tri_formula": "对每条样本：p=_triple_probs(score100)；outcome=_bucket(ret,band)；Brier_i=Σ_c(p_c−1[outcome=c])²；Brier_tri=mean(Brier_i)；基准=固定先验(0.30/0.32/0.38)的同式均值",
+        "brier_three_classes": {
+          "labels": [
+            "up",
+            "down",
+            "flat"
+          ],
+          "outcome_counts": {
+            "up": 309,
+            "down": 248,
+            "flat": 239
+          },
+          "pair_rule": "涨=p_up/跌=p_down/震荡=p_flat；|ret|<=band→flat",
+          "per_class": {
+            "up": {
+              "n": 309,
+              "brier": 0.2408,
+              "brier_given_class": 0.6202
+            },
+            "down": {
+              "n": 248,
+              "brier": 0.2176,
+              "brier_given_class": 0.6983
+            },
+            "flat": {
+              "n": 239,
+              "brier": 0.2149,
+              "brier_given_class": 0.7157
+            }
+          }
+        },
+        "probability_calibration_curve": {
+          "target_class": "up",
+          "rule": "按 p_up 分 5 桶(0-0.2/0.2-0.4/0.4-0.6/0.6-0.8/0.8-1.0)，每桶统计平均预测概率与实际涨频率；样本<5的桶标insufficient",
+          "bins": [
+            {
+              "bin": "[0.0,0.2)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.2,0.4)",
+              "n": 726,
+              "mean_pred": 0.3207,
+              "observed_freq": 0.3884,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.4,0.6)",
+              "n": 70,
+              "mean_pred": 0.4192,
+              "observed_freq": 0.3857,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.6,0.8)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.8,1.0)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            }
+          ],
+          "note": "校准曲线基于检验集333条三分类概率；与真实到期样本无关，不得当作真实验证。"
+        },
+        "brier_same_basis": {
+          "same_samples": true,
+          "same_labels": true,
+          "same_formula": true,
+          "n_samples": 796,
+          "label_rule": "outcome=_bucket(ret,band) 三类；模型/固定先验/多数类共用",
+          "formula": "Brier=mean_c(p_c−1[outcome=c])²；三方同式",
+          "model_probs": "p=_triple_probs(score100)",
+          "baseline_fixed_probs": {
+            "up": 0.3,
+            "down": 0.32,
+            "flat": 0.38
+          },
+          "baseline_majority_probs": {
+            "up": 1.0,
+            "down": 0.0,
+            "flat": 0.0
+          },
+          "note": "模型 Brier、固定先验基准、多数类基准在同一批样本上、用同一 outcome 标签与同一公式计算，仅概率来源不同。"
+        },
+        "brier_baseline_majority": 1.2236,
+        "brier_majority_label": "up",
+        "brier_better_than_majority": true,
+        "max_consecutive_errors": 7,
+        "strategy_return_pct": 0.1768
+      }
+    },
+    "3": {
+      "train": {
+        "samples": 792,
+        "hit_rate": 0.5202,
+        "hit_count": 412,
+        "valid_dir_samples": 792,
+        "direction_label": "pred=+1(看多)/-1(看空)；实际涨=ret>0/跌=ret<0；命中=pred*ret>0；方向阈值=0；neutral_band仅用于三分类Brier落桶",
+        "MAE": 1.2762,
+        "RMSE": 1.6782,
+        "cover80": 0.7967,
+        "cover95": 0.9268,
+        "brier": 0.2924,
+        "brier_formula": "二元口径(保持历史0.297)：tilt=((50-score100)/50)×0.35；p_up=max(.02,.30−tilt)/Σ；Brier=mean((p_up−1[ret>0])²)",
+        "brier_tri": 0.6783,
+        "brier_baseline": 0.6822,
+        "brier_baseline_probs": {
+          "up": 0.3,
+          "down": 0.32,
+          "flat": 0.38
+        },
+        "brier_better_than_baseline": true,
+        "brier_tri_formula": "对每条样本：p=_triple_probs(score100)；outcome=_bucket(ret,band)；Brier_i=Σ_c(p_c−1[outcome=c])²；Brier_tri=mean(Brier_i)；基准=固定先验(0.30/0.32/0.38)的同式均值",
+        "brier_three_classes": {
+          "labels": [
+            "up",
+            "down",
+            "flat"
+          ],
+          "outcome_counts": {
+            "up": 331,
+            "down": 254,
+            "flat": 207
+          },
+          "pair_rule": "涨=p_up/跌=p_down/震荡=p_flat；|ret|<=band→flat",
+          "per_class": {
+            "up": {
+              "n": 331,
+              "brier": 0.2522,
+              "brier_given_class": 0.6033
+            },
+            "down": {
+              "n": 254,
+              "brier": 0.2209,
+              "brier_given_class": 0.6889
+            },
+            "flat": {
+              "n": 207,
+              "brier": 0.2052,
+              "brier_given_class": 0.7852
+            }
+          }
+        },
+        "probability_calibration_curve": {
+          "target_class": "up",
+          "rule": "按 p_up 分 5 桶(0-0.2/0.2-0.4/0.4-0.6/0.6-0.8/0.8-1.0)，每桶统计平均预测概率与实际涨频率；样本<5的桶标insufficient",
+          "bins": [
+            {
+              "bin": "[0.0,0.2)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.2,0.4)",
+              "n": 722,
+              "mean_pred": 0.3206,
+              "observed_freq": 0.4197,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.4,0.6)",
+              "n": 70,
+              "mean_pred": 0.4192,
+              "observed_freq": 0.4,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.6,0.8)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.8,1.0)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            }
+          ],
+          "note": "校准曲线基于检验集333条三分类概率；与真实到期样本无关，不得当作真实验证。"
+        },
+        "brier_same_basis": {
+          "same_samples": true,
+          "same_labels": true,
+          "same_formula": true,
+          "n_samples": 792,
+          "label_rule": "outcome=_bucket(ret,band) 三类；模型/固定先验/多数类共用",
+          "formula": "Brier=mean_c(p_c−1[outcome=c])²；三方同式",
+          "model_probs": "p=_triple_probs(score100)",
+          "baseline_fixed_probs": {
+            "up": 0.3,
+            "down": 0.32,
+            "flat": 0.38
+          },
+          "baseline_majority_probs": {
+            "up": 1.0,
+            "down": 0.0,
+            "flat": 0.0
+          },
+          "note": "模型 Brier、固定先验基准、多数类基准在同一批样本上、用同一 outcome 标签与同一公式计算，仅概率来源不同。"
+        },
+        "brier_baseline_majority": 1.1641,
+        "brier_majority_label": "up",
+        "brier_better_than_majority": true,
+        "max_consecutive_errors": 11,
+        "strategy_return_pct": 0.9479
+      },
+      "test": {
+        "samples": 342,
+        "hit_rate": 0.617,
+        "hit_count": 211,
+        "valid_dir_samples": 342,
+        "direction_label": "pred=+1(看多)/-1(看空)；实际涨=ret>0/跌=ret<0；命中=pred*ret>0；方向阈值=0；neutral_band仅用于三分类Brier落桶",
+        "MAE": 2.2923,
+        "RMSE": 2.9713,
+        "cover80": 0.7602,
+        "cover95": 0.8918,
+        "brier": 0.2899,
+        "brier_formula": "二元口径(保持历史0.297)：tilt=((50-score100)/50)×0.35；p_up=max(.02,.30−tilt)/Σ；Brier=mean((p_up−1[ret>0])²)",
+        "brier_tri": 0.6812,
+        "brier_baseline": 0.6938,
+        "brier_baseline_probs": {
+          "up": 0.3,
+          "down": 0.32,
+          "flat": 0.38
+        },
+        "brier_better_than_baseline": true,
+        "brier_tri_formula": "对每条样本：p=_triple_probs(score100)；outcome=_bucket(ret,band)；Brier_i=Σ_c(p_c−1[outcome=c])²；Brier_tri=mean(Brier_i)；基准=固定先验(0.30/0.32/0.38)的同式均值",
+        "brier_three_classes": {
+          "labels": [
+            "up",
+            "down",
+            "flat"
+          ],
+          "outcome_counts": {
+            "up": 154,
+            "down": 128,
+            "flat": 60
+          },
+          "pair_rule": "涨=p_up/跌=p_down/震荡=p_flat；|ret|<=band→flat",
+          "per_class": {
+            "up": {
+              "n": 154,
+              "brier": 0.2603,
+              "brier_given_class": 0.5781
+            },
+            "down": {
+              "n": 128,
+              "brier": 0.2382,
+              "brier_given_class": 0.6365
+            },
+            "flat": {
+              "n": 60,
+              "brier": 0.1826,
+              "brier_given_class": 1.0409
+            }
+          }
+        },
+        "probability_calibration_curve": {
+          "target_class": "up",
+          "rule": "按 p_up 分 5 桶(0-0.2/0.2-0.4/0.4-0.6/0.6-0.8/0.8-1.0)，每桶统计平均预测概率与实际涨频率；样本<5的桶标insufficient",
+          "bins": [
+            {
+              "bin": "[0.0,0.2)",
+              "n": 3,
+              "mean_pred": 0.1977,
+              "observed_freq": 0.6667,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.2,0.4)",
+              "n": 270,
+              "mean_pred": 0.3046,
+              "observed_freq": 0.4519,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.4,0.6)",
+              "n": 69,
+              "mean_pred": 0.4367,
+              "observed_freq": 0.4348,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.6,0.8)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.8,1.0)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            }
+          ],
+          "note": "校准曲线基于检验集333条三分类概率；与真实到期样本无关，不得当作真实验证。"
+        },
+        "brier_same_basis": {
+          "same_samples": true,
+          "same_labels": true,
+          "same_formula": true,
+          "n_samples": 342,
+          "label_rule": "outcome=_bucket(ret,band) 三类；模型/固定先验/多数类共用",
+          "formula": "Brier=mean_c(p_c−1[outcome=c])²；三方同式",
+          "model_probs": "p=_triple_probs(score100)",
+          "baseline_fixed_probs": {
+            "up": 0.3,
+            "down": 0.32,
+            "flat": 0.38
+          },
+          "baseline_majority_probs": {
+            "up": 1.0,
+            "down": 0.0,
+            "flat": 0.0
+          },
+          "note": "模型 Brier、固定先验基准、多数类基准在同一批样本上、用同一 outcome 标签与同一公式计算，仅概率来源不同。"
+        },
+        "brier_baseline_majority": 1.0994,
+        "brier_majority_label": "up",
+        "brier_better_than_majority": true,
+        "max_consecutive_errors": 9,
+        "strategy_return_pct": 1.1601
+      },
+      "all": {
+        "samples": 1137,
+        "hit_rate": 0.5497,
+        "hit_count": 625,
+        "valid_dir_samples": 1137,
+        "direction_label": "pred=+1(看多)/-1(看空)；实际涨=ret>0/跌=ret<0；命中=pred*ret>0；方向阈值=0；neutral_band仅用于三分类Brier落桶",
+        "MAE": 1.5803,
+        "RMSE": 2.1491,
+        "cover80": 0.7863,
+        "cover95": 0.9164,
+        "brier": 0.2917,
+        "brier_formula": "二元口径(保持历史0.297)：tilt=((50-score100)/50)×0.35；p_up=max(.02,.30−tilt)/Σ；Brier=mean((p_up−1[ret>0])²)",
+        "brier_tri": 0.6791,
+        "brier_baseline": 0.6856,
+        "brier_baseline_probs": {
+          "up": 0.3,
+          "down": 0.32,
+          "flat": 0.38
+        },
+        "brier_better_than_baseline": true,
+        "brier_tri_formula": "对每条样本：p=_triple_probs(score100)；outcome=_bucket(ret,band)；Brier_i=Σ_c(p_c−1[outcome=c])²；Brier_tri=mean(Brier_i)；基准=固定先验(0.30/0.32/0.38)的同式均值",
+        "brier_three_classes": {
+          "labels": [
+            "up",
+            "down",
+            "flat"
+          ],
+          "outcome_counts": {
+            "up": 486,
+            "down": 383,
+            "flat": 268
+          },
+          "pair_rule": "涨=p_up/跌=p_down/震荡=p_flat；|ret|<=band→flat",
+          "per_class": {
+            "up": {
+              "n": 486,
+              "brier": 0.2545,
+              "brier_given_class": 0.5955
+            },
+            "down": {
+              "n": 383,
+              "brier": 0.2261,
+              "brier_given_class": 0.6713
+            },
+            "flat": {
+              "n": 268,
+              "brier": 0.1985,
+              "brier_given_class": 0.8421
+            }
+          }
+        },
+        "probability_calibration_curve": {
+          "target_class": "up",
+          "rule": "按 p_up 分 5 桶(0-0.2/0.2-0.4/0.4-0.6/0.6-0.8/0.8-1.0)，每桶统计平均预测概率与实际涨频率；样本<5的桶标insufficient",
+          "bins": [
+            {
+              "bin": "[0.0,0.2)",
+              "n": 3,
+              "mean_pred": 0.1977,
+              "observed_freq": 0.6667,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.2,0.4)",
+              "n": 995,
+              "mean_pred": 0.3163,
+              "observed_freq": 0.4281,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.4,0.6)",
+              "n": 139,
+              "mean_pred": 0.4279,
+              "observed_freq": 0.4173,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.6,0.8)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.8,1.0)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            }
+          ],
+          "note": "校准曲线基于检验集333条三分类概率；与真实到期样本无关，不得当作真实验证。"
+        },
+        "brier_same_basis": {
+          "same_samples": true,
+          "same_labels": true,
+          "same_formula": true,
+          "n_samples": 1137,
+          "label_rule": "outcome=_bucket(ret,band) 三类；模型/固定先验/多数类共用",
+          "formula": "Brier=mean_c(p_c−1[outcome=c])²；三方同式",
+          "model_probs": "p=_triple_probs(score100)",
+          "baseline_fixed_probs": {
+            "up": 0.3,
+            "down": 0.32,
+            "flat": 0.38
+          },
+          "baseline_majority_probs": {
+            "up": 1.0,
+            "down": 0.0,
+            "flat": 0.0
+          },
+          "note": "模型 Brier、固定先验基准、多数类基准在同一批样本上、用同一 outcome 标签与同一公式计算，仅概率来源不同。"
+        },
+        "brier_baseline_majority": 1.1451,
+        "brier_majority_label": "up",
+        "brier_better_than_majority": true,
+        "max_consecutive_errors": 11,
+        "strategy_return_pct": 2.1116
+      },
+      "split_date": "2025-08-01",
+      "n_train": 792,
+      "n_test": 342,
+      "purge": {
+        "rule": "训练样本实际到期日 < 检验集首个预测日；到期日>=检验起点的训练样本全部剔除",
+        "split_date": "2025-08-06",
+        "test_start_date": "2025-08-07",
+        "raw_train_n": 795,
+        "train_n": 792,
+        "purged_n": 3,
+        "purged_samples": [
+          {
+            "prediction_date": "2025-08-04",
+            "expiry_date": "2025-08-07"
+          },
+          {
+            "prediction_date": "2025-08-05",
+            "expiry_date": "2025-08-08"
+          },
+          {
+            "prediction_date": "2025-08-06",
+            "expiry_date": "2025-08-11"
+          }
+        ],
+        "label_leak_after_purge": false,
+        "raw_train_hash": "sha256:87ae8c36139de29d"
+      },
+      "metrics_before_purge": {
+        "samples": 795,
+        "hit_rate": 0.5208,
+        "hit_count": 414,
+        "valid_dir_samples": 795,
+        "direction_label": "pred=+1(看多)/-1(看空)；实际涨=ret>0/跌=ret<0；命中=pred*ret>0；方向阈值=0；neutral_band仅用于三分类Brier落桶",
+        "MAE": 1.274,
+        "RMSE": 1.6756,
+        "cover80": 0.7975,
+        "cover95": 0.927,
+        "brier": 0.2925,
+        "brier_formula": "二元口径(保持历史0.297)：tilt=((50-score100)/50)×0.35；p_up=max(.02,.30−tilt)/Σ；Brier=mean((p_up−1[ret>0])²)",
+        "brier_tri": 0.6783,
+        "brier_baseline": 0.6821,
+        "brier_baseline_probs": {
+          "up": 0.3,
+          "down": 0.32,
+          "flat": 0.38
+        },
+        "brier_better_than_baseline": true,
+        "brier_tri_formula": "对每条样本：p=_triple_probs(score100)；outcome=_bucket(ret,band)；Brier_i=Σ_c(p_c−1[outcome=c])²；Brier_tri=mean(Brier_i)；基准=固定先验(0.30/0.32/0.38)的同式均值",
+        "brier_three_classes": {
+          "labels": [
+            "up",
+            "down",
+            "flat"
+          ],
+          "outcome_counts": {
+            "up": 332,
+            "down": 255,
+            "flat": 208
+          },
+          "pair_rule": "涨=p_up/跌=p_down/震荡=p_flat；|ret|<=band→flat",
+          "per_class": {
+            "up": {
+              "n": 332,
+              "brier": 0.252,
+              "brier_given_class": 0.6035
+            },
+            "down": {
+              "n": 255,
+              "brier": 0.2209,
+              "brier_given_class": 0.6888
+            },
+            "flat": {
+              "n": 208,
+              "brier": 0.2053,
+              "brier_given_class": 0.7847
+            }
+          }
+        },
+        "probability_calibration_curve": {
+          "target_class": "up",
+          "rule": "按 p_up 分 5 桶(0-0.2/0.2-0.4/0.4-0.6/0.6-0.8/0.8-1.0)，每桶统计平均预测概率与实际涨频率；样本<5的桶标insufficient",
+          "bins": [
+            {
+              "bin": "[0.0,0.2)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.2,0.4)",
+              "n": 725,
+              "mean_pred": 0.3207,
+              "observed_freq": 0.4193,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.4,0.6)",
+              "n": 70,
+              "mean_pred": 0.4192,
+              "observed_freq": 0.4,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.6,0.8)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.8,1.0)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            }
+          ],
+          "note": "校准曲线基于检验集333条三分类概率；与真实到期样本无关，不得当作真实验证。"
+        },
+        "brier_same_basis": {
+          "same_samples": true,
+          "same_labels": true,
+          "same_formula": true,
+          "n_samples": 795,
+          "label_rule": "outcome=_bucket(ret,band) 三类；模型/固定先验/多数类共用",
+          "formula": "Brier=mean_c(p_c−1[outcome=c])²；三方同式",
+          "model_probs": "p=_triple_probs(score100)",
+          "baseline_fixed_probs": {
+            "up": 0.3,
+            "down": 0.32,
+            "flat": 0.38
+          },
+          "baseline_majority_probs": {
+            "up": 1.0,
+            "down": 0.0,
+            "flat": 0.0
+          },
+          "note": "模型 Brier、固定先验基准、多数类基准在同一批样本上、用同一 outcome 标签与同一公式计算，仅概率来源不同。"
+        },
+        "brier_baseline_majority": 1.1648,
+        "brier_majority_label": "up",
+        "brier_better_than_majority": true,
+        "max_consecutive_errors": 11,
+        "strategy_return_pct": 0.9515
+      },
+      "metrics_after_purge": {
+        "samples": 792,
+        "hit_rate": 0.5202,
+        "hit_count": 412,
+        "valid_dir_samples": 792,
+        "direction_label": "pred=+1(看多)/-1(看空)；实际涨=ret>0/跌=ret<0；命中=pred*ret>0；方向阈值=0；neutral_band仅用于三分类Brier落桶",
+        "MAE": 1.2762,
+        "RMSE": 1.6782,
+        "cover80": 0.7967,
+        "cover95": 0.9268,
+        "brier": 0.2924,
+        "brier_formula": "二元口径(保持历史0.297)：tilt=((50-score100)/50)×0.35；p_up=max(.02,.30−tilt)/Σ；Brier=mean((p_up−1[ret>0])²)",
+        "brier_tri": 0.6783,
+        "brier_baseline": 0.6822,
+        "brier_baseline_probs": {
+          "up": 0.3,
+          "down": 0.32,
+          "flat": 0.38
+        },
+        "brier_better_than_baseline": true,
+        "brier_tri_formula": "对每条样本：p=_triple_probs(score100)；outcome=_bucket(ret,band)；Brier_i=Σ_c(p_c−1[outcome=c])²；Brier_tri=mean(Brier_i)；基准=固定先验(0.30/0.32/0.38)的同式均值",
+        "brier_three_classes": {
+          "labels": [
+            "up",
+            "down",
+            "flat"
+          ],
+          "outcome_counts": {
+            "up": 331,
+            "down": 254,
+            "flat": 207
+          },
+          "pair_rule": "涨=p_up/跌=p_down/震荡=p_flat；|ret|<=band→flat",
+          "per_class": {
+            "up": {
+              "n": 331,
+              "brier": 0.2522,
+              "brier_given_class": 0.6033
+            },
+            "down": {
+              "n": 254,
+              "brier": 0.2209,
+              "brier_given_class": 0.6889
+            },
+            "flat": {
+              "n": 207,
+              "brier": 0.2052,
+              "brier_given_class": 0.7852
+            }
+          }
+        },
+        "probability_calibration_curve": {
+          "target_class": "up",
+          "rule": "按 p_up 分 5 桶(0-0.2/0.2-0.4/0.4-0.6/0.6-0.8/0.8-1.0)，每桶统计平均预测概率与实际涨频率；样本<5的桶标insufficient",
+          "bins": [
+            {
+              "bin": "[0.0,0.2)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.2,0.4)",
+              "n": 722,
+              "mean_pred": 0.3206,
+              "observed_freq": 0.4197,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.4,0.6)",
+              "n": 70,
+              "mean_pred": 0.4192,
+              "observed_freq": 0.4,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.6,0.8)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.8,1.0)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            }
+          ],
+          "note": "校准曲线基于检验集333条三分类概率；与真实到期样本无关，不得当作真实验证。"
+        },
+        "brier_same_basis": {
+          "same_samples": true,
+          "same_labels": true,
+          "same_formula": true,
+          "n_samples": 792,
+          "label_rule": "outcome=_bucket(ret,band) 三类；模型/固定先验/多数类共用",
+          "formula": "Brier=mean_c(p_c−1[outcome=c])²；三方同式",
+          "model_probs": "p=_triple_probs(score100)",
+          "baseline_fixed_probs": {
+            "up": 0.3,
+            "down": 0.32,
+            "flat": 0.38
+          },
+          "baseline_majority_probs": {
+            "up": 1.0,
+            "down": 0.0,
+            "flat": 0.0
+          },
+          "note": "模型 Brier、固定先验基准、多数类基准在同一批样本上、用同一 outcome 标签与同一公式计算，仅概率来源不同。"
+        },
+        "brier_baseline_majority": 1.1641,
+        "brier_majority_label": "up",
+        "brier_better_than_majority": true,
+        "max_consecutive_errors": 11,
+        "strategy_return_pct": 0.9479
+      }
+    },
+    "7": {
+      "train": {
+        "samples": 786,
+        "hit_rate": 0.5394,
+        "hit_count": 424,
+        "valid_dir_samples": 786,
+        "direction_label": "pred=+1(看多)/-1(看空)；实际涨=ret>0/跌=ret<0；命中=pred*ret>0；方向阈值=0；neutral_band仅用于三分类Brier落桶",
+        "MAE": 1.9927,
+        "RMSE": 2.5953,
+        "cover80": 0.7977,
+        "cover95": 0.9211,
+        "brier": 0.3096,
+        "brier_formula": "二元口径(保持历史0.297)：tilt=((50-score100)/50)×0.35；p_up=max(.02,.30−tilt)/Σ；Brier=mean((p_up−1[ret>0])²)",
+        "brier_tri": 0.6726,
+        "brier_baseline": 0.6836,
+        "brier_baseline_probs": {
+          "up": 0.3,
+          "down": 0.32,
+          "flat": 0.38
+        },
+        "brier_better_than_baseline": true,
+        "brier_tri_formula": "对每条样本：p=_triple_probs(score100)；outcome=_bucket(ret,band)；Brier_i=Σ_c(p_c−1[outcome=c])²；Brier_tri=mean(Brier_i)；基准=固定先验(0.30/0.32/0.38)的同式均值",
+        "brier_three_classes": {
+          "labels": [
+            "up",
+            "down",
+            "flat"
+          ],
+          "outcome_counts": {
+            "up": 356,
+            "down": 225,
+            "flat": 205
+          },
+          "pair_rule": "涨=p_up/跌=p_down/震荡=p_flat；|ret|<=band→flat",
+          "per_class": {
+            "up": {
+              "n": 356,
+              "brier": 0.2641,
+              "brier_given_class": 0.583
+            },
+            "down": {
+              "n": 225,
+              "brier": 0.2029,
+              "brier_given_class": 0.7089
+            },
+            "flat": {
+              "n": 205,
+              "brier": 0.2056,
+              "brier_given_class": 0.7883
+            }
+          }
+        },
+        "probability_calibration_curve": {
+          "target_class": "up",
+          "rule": "按 p_up 分 5 桶(0-0.2/0.2-0.4/0.4-0.6/0.6-0.8/0.8-1.0)，每桶统计平均预测概率与实际涨频率；样本<5的桶标insufficient",
+          "bins": [
+            {
+              "bin": "[0.0,0.2)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.2,0.4)",
+              "n": 716,
+              "mean_pred": 0.3205,
+              "observed_freq": 0.4539,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.4,0.6)",
+              "n": 70,
+              "mean_pred": 0.4192,
+              "observed_freq": 0.4429,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.6,0.8)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.8,1.0)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            }
+          ],
+          "note": "校准曲线基于检验集333条三分类概率；与真实到期样本无关，不得当作真实验证。"
+        },
+        "brier_same_basis": {
+          "same_samples": true,
+          "same_labels": true,
+          "same_formula": true,
+          "n_samples": 786,
+          "label_rule": "outcome=_bucket(ret,band) 三类；模型/固定先验/多数类共用",
+          "formula": "Brier=mean_c(p_c−1[outcome=c])²；三方同式",
+          "model_probs": "p=_triple_probs(score100)",
+          "baseline_fixed_probs": {
+            "up": 0.3,
+            "down": 0.32,
+            "flat": 0.38
+          },
+          "baseline_majority_probs": {
+            "up": 1.0,
+            "down": 0.0,
+            "flat": 0.0
+          },
+          "note": "模型 Brier、固定先验基准、多数类基准在同一批样本上、用同一 outcome 标签与同一公式计算，仅概率来源不同。"
+        },
+        "brier_baseline_majority": 1.0941,
+        "brier_majority_label": "up",
+        "brier_better_than_majority": true,
+        "max_consecutive_errors": 27,
+        "strategy_return_pct": 2.9304
+      },
+      "test": {
+        "samples": 340,
+        "hit_rate": 0.5559,
+        "hit_count": 189,
+        "valid_dir_samples": 340,
+        "direction_label": "pred=+1(看多)/-1(看空)；实际涨=ret>0/跌=ret<0；命中=pred*ret>0；方向阈值=0；neutral_band仅用于三分类Brier落桶",
+        "MAE": 3.6086,
+        "RMSE": 4.581,
+        "cover80": 0.75,
+        "cover95": 0.8912,
+        "brier": 0.2853,
+        "brier_formula": "二元口径(保持历史0.297)：tilt=((50-score100)/50)×0.35；p_up=max(.02,.30−tilt)/Σ；Brier=mean((p_up−1[ret>0])²)",
+        "brier_tri": 0.6781,
+        "brier_baseline": 0.6923,
+        "brier_baseline_probs": {
+          "up": 0.3,
+          "down": 0.32,
+          "flat": 0.38
+        },
+        "brier_better_than_baseline": true,
+        "brier_tri_formula": "对每条样本：p=_triple_probs(score100)；outcome=_bucket(ret,band)；Brier_i=Σ_c(p_c−1[outcome=c])²；Brier_tri=mean(Brier_i)；基准=固定先验(0.30/0.32/0.38)的同式均值",
+        "brier_three_classes": {
+          "labels": [
+            "up",
+            "down",
+            "flat"
+          ],
+          "outcome_counts": {
+            "up": 148,
+            "down": 130,
+            "flat": 62
+          },
+          "pair_rule": "涨=p_up/跌=p_down/震荡=p_flat；|ret|<=band→flat",
+          "per_class": {
+            "up": {
+              "n": 148,
+              "brier": 0.252,
+              "brier_given_class": 0.5789
+            },
+            "down": {
+              "n": 130,
+              "brier": 0.2424,
+              "brier_given_class": 0.634
+            },
+            "flat": {
+              "n": 62,
+              "brier": 0.1837,
+              "brier_given_class": 1.0075
+            }
+          }
+        },
+        "probability_calibration_curve": {
+          "target_class": "up",
+          "rule": "按 p_up 分 5 桶(0-0.2/0.2-0.4/0.4-0.6/0.6-0.8/0.8-1.0)，每桶统计平均预测概率与实际涨频率；样本<5的桶标insufficient",
+          "bins": [
+            {
+              "bin": "[0.0,0.2)",
+              "n": 3,
+              "mean_pred": 0.1977,
+              "observed_freq": 0.6667,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.2,0.4)",
+              "n": 268,
+              "mean_pred": 0.3051,
+              "observed_freq": 0.4104,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.4,0.6)",
+              "n": 69,
+              "mean_pred": 0.4367,
+              "observed_freq": 0.5217,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.6,0.8)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.8,1.0)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            }
+          ],
+          "note": "校准曲线基于检验集333条三分类概率；与真实到期样本无关，不得当作真实验证。"
+        },
+        "brier_same_basis": {
+          "same_samples": true,
+          "same_labels": true,
+          "same_formula": true,
+          "n_samples": 340,
+          "label_rule": "outcome=_bucket(ret,band) 三类；模型/固定先验/多数类共用",
+          "formula": "Brier=mean_c(p_c−1[outcome=c])²；三方同式",
+          "model_probs": "p=_triple_probs(score100)",
+          "baseline_fixed_probs": {
+            "up": 0.3,
+            "down": 0.32,
+            "flat": 0.38
+          },
+          "baseline_majority_probs": {
+            "up": 1.0,
+            "down": 0.0,
+            "flat": 0.0
+          },
+          "note": "模型 Brier、固定先验基准、多数类基准在同一批样本上、用同一 outcome 标签与同一公式计算，仅概率来源不同。"
+        },
+        "brier_baseline_majority": 1.1294,
+        "brier_majority_label": "up",
+        "brier_better_than_majority": true,
+        "max_consecutive_errors": 16,
+        "strategy_return_pct": 2.3548
+      },
+      "all": {
+        "samples": 1133,
+        "hit_rate": 0.5455,
+        "hit_count": 618,
+        "valid_dir_samples": 1133,
+        "direction_label": "pred=+1(看多)/-1(看空)；实际涨=ret>0/跌=ret<0；命中=pred*ret>0；方向阈值=0；neutral_band仅用于三分类Brier落桶",
+        "MAE": 2.476,
+        "RMSE": 3.3162,
+        "cover80": 0.7838,
+        "cover95": 0.9126,
+        "brier": 0.3025,
+        "brier_formula": "二元口径(保持历史0.297)：tilt=((50-score100)/50)×0.35；p_up=max(.02,.30−tilt)/Σ；Brier=mean((p_up−1[ret>0])²)",
+        "brier_tri": 0.6741,
+        "brier_baseline": 0.6863,
+        "brier_baseline_probs": {
+          "up": 0.3,
+          "down": 0.32,
+          "flat": 0.38
+        },
+        "brier_better_than_baseline": true,
+        "brier_tri_formula": "对每条样本：p=_triple_probs(score100)；outcome=_bucket(ret,band)；Brier_i=Σ_c(p_c−1[outcome=c])²；Brier_tri=mean(Brier_i)；基准=固定先验(0.30/0.32/0.38)的同式均值",
+        "brier_three_classes": {
+          "labels": [
+            "up",
+            "down",
+            "flat"
+          ],
+          "outcome_counts": {
+            "up": 509,
+            "down": 355,
+            "flat": 269
+          },
+          "pair_rule": "涨=p_up/跌=p_down/震荡=p_flat；|ret|<=band→flat",
+          "per_class": {
+            "up": {
+              "n": 509,
+              "brier": 0.2609,
+              "brier_given_class": 0.5808
+            },
+            "down": {
+              "n": 355,
+              "brier": 0.214,
+              "brier_given_class": 0.6831
+            },
+            "flat": {
+              "n": 269,
+              "brier": 0.1991,
+              "brier_given_class": 0.8385
+            }
+          }
+        },
+        "probability_calibration_curve": {
+          "target_class": "up",
+          "rule": "按 p_up 分 5 桶(0-0.2/0.2-0.4/0.4-0.6/0.6-0.8/0.8-1.0)，每桶统计平均预测概率与实际涨频率；样本<5的桶标insufficient",
+          "bins": [
+            {
+              "bin": "[0.0,0.2)",
+              "n": 3,
+              "mean_pred": 0.1977,
+              "observed_freq": 0.6667,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.2,0.4)",
+              "n": 991,
+              "mean_pred": 0.3164,
+              "observed_freq": 0.444,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.4,0.6)",
+              "n": 139,
+              "mean_pred": 0.4279,
+              "observed_freq": 0.482,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.6,0.8)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.8,1.0)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            }
+          ],
+          "note": "校准曲线基于检验集333条三分类概率；与真实到期样本无关，不得当作真实验证。"
+        },
+        "brier_same_basis": {
+          "same_samples": true,
+          "same_labels": true,
+          "same_formula": true,
+          "n_samples": 1133,
+          "label_rule": "outcome=_bucket(ret,band) 三类；模型/固定先验/多数类共用",
+          "formula": "Brier=mean_c(p_c−1[outcome=c])²；三方同式",
+          "model_probs": "p=_triple_probs(score100)",
+          "baseline_fixed_probs": {
+            "up": 0.3,
+            "down": 0.32,
+            "flat": 0.38
+          },
+          "baseline_majority_probs": {
+            "up": 1.0,
+            "down": 0.0,
+            "flat": 0.0
+          },
+          "note": "模型 Brier、固定先验基准、多数类基准在同一批样本上、用同一 outcome 标签与同一公式计算，仅概率来源不同。"
+        },
+        "brier_baseline_majority": 1.1015,
+        "brier_majority_label": "up",
+        "brier_better_than_majority": true,
+        "max_consecutive_errors": 27,
+        "strategy_return_pct": 5.3794
+      },
+      "split_date": "2025-07-24",
+      "n_train": 786,
+      "n_test": 340,
+      "purge": {
+        "rule": "训练样本实际到期日 < 检验集首个预测日；到期日>=检验起点的训练样本全部剔除",
+        "split_date": "2025-08-04",
+        "test_start_date": "2025-08-05",
+        "raw_train_n": 793,
+        "train_n": 786,
+        "purged_n": 7,
+        "purged_samples": [
+          {
+            "prediction_date": "2025-07-25",
+            "expiry_date": "2025-08-05"
+          },
+          {
+            "prediction_date": "2025-07-28",
+            "expiry_date": "2025-08-06"
+          },
+          {
+            "prediction_date": "2025-07-29",
+            "expiry_date": "2025-08-07"
+          },
+          {
+            "prediction_date": "2025-07-30",
+            "expiry_date": "2025-08-08"
+          },
+          {
+            "prediction_date": "2025-07-31",
+            "expiry_date": "2025-08-11"
+          },
+          {
+            "prediction_date": "2025-08-01",
+            "expiry_date": "2025-08-12"
+          },
+          {
+            "prediction_date": "2025-08-04",
+            "expiry_date": "2025-08-13"
+          }
+        ],
+        "label_leak_after_purge": false,
+        "raw_train_hash": "sha256:e2218a6b65317686"
+      },
+      "metrics_before_purge": {
+        "samples": 793,
+        "hit_rate": 0.541,
+        "hit_count": 429,
+        "valid_dir_samples": 793,
+        "direction_label": "pred=+1(看多)/-1(看空)；实际涨=ret>0/跌=ret<0；命中=pred*ret>0；方向阈值=0；neutral_band仅用于三分类Brier落桶",
+        "MAE": 1.9903,
+        "RMSE": 2.5912,
+        "cover80": 0.7982,
+        "cover95": 0.9218,
+        "brier": 0.3098,
+        "brier_formula": "二元口径(保持历史0.297)：tilt=((50-score100)/50)×0.35；p_up=max(.02,.30−tilt)/Σ；Brier=mean((p_up−1[ret>0])²)",
+        "brier_tri": 0.6723,
+        "brier_baseline": 0.6837,
+        "brier_baseline_probs": {
+          "up": 0.3,
+          "down": 0.32,
+          "flat": 0.38
+        },
+        "brier_better_than_baseline": true,
+        "brier_tri_formula": "对每条样本：p=_triple_probs(score100)；outcome=_bucket(ret,band)；Brier_i=Σ_c(p_c−1[outcome=c])²；Brier_tri=mean(Brier_i)；基准=固定先验(0.30/0.32/0.38)的同式均值",
+        "brier_three_classes": {
+          "labels": [
+            "up",
+            "down",
+            "flat"
+          ],
+          "outcome_counts": {
+            "up": 361,
+            "down": 225,
+            "flat": 207
+          },
+          "pair_rule": "涨=p_up/跌=p_down/震荡=p_flat；|ret|<=band→flat",
+          "per_class": {
+            "up": {
+              "n": 361,
+              "brier": 0.2648,
+              "brier_given_class": 0.5816
+            },
+            "down": {
+              "n": 225,
+              "brier": 0.2019,
+              "brier_given_class": 0.7115
+            },
+            "flat": {
+              "n": 207,
+              "brier": 0.2057,
+              "brier_given_class": 0.7879
+            }
+          }
+        },
+        "probability_calibration_curve": {
+          "target_class": "up",
+          "rule": "按 p_up 分 5 桶(0-0.2/0.2-0.4/0.4-0.6/0.6-0.8/0.8-1.0)，每桶统计平均预测概率与实际涨频率；样本<5的桶标insufficient",
+          "bins": [
+            {
+              "bin": "[0.0,0.2)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.2,0.4)",
+              "n": 723,
+              "mean_pred": 0.3206,
+              "observed_freq": 0.4564,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.4,0.6)",
+              "n": 70,
+              "mean_pred": 0.4192,
+              "observed_freq": 0.4429,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.6,0.8)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.8,1.0)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            }
+          ],
+          "note": "校准曲线基于检验集333条三分类概率；与真实到期样本无关，不得当作真实验证。"
+        },
+        "brier_same_basis": {
+          "same_samples": true,
+          "same_labels": true,
+          "same_formula": true,
+          "n_samples": 793,
+          "label_rule": "outcome=_bucket(ret,band) 三类；模型/固定先验/多数类共用",
+          "formula": "Brier=mean_c(p_c−1[outcome=c])²；三方同式",
+          "model_probs": "p=_triple_probs(score100)",
+          "baseline_fixed_probs": {
+            "up": 0.3,
+            "down": 0.32,
+            "flat": 0.38
+          },
+          "baseline_majority_probs": {
+            "up": 1.0,
+            "down": 0.0,
+            "flat": 0.0
+          },
+          "note": "模型 Brier、固定先验基准、多数类基准在同一批样本上、用同一 outcome 标签与同一公式计算，仅概率来源不同。"
+        },
+        "brier_baseline_majority": 1.0895,
+        "brier_majority_label": "up",
+        "brier_better_than_majority": true,
+        "max_consecutive_errors": 27,
+        "strategy_return_pct": 3.0246
+      },
+      "metrics_after_purge": {
+        "samples": 786,
+        "hit_rate": 0.5394,
+        "hit_count": 424,
+        "valid_dir_samples": 786,
+        "direction_label": "pred=+1(看多)/-1(看空)；实际涨=ret>0/跌=ret<0；命中=pred*ret>0；方向阈值=0；neutral_band仅用于三分类Brier落桶",
+        "MAE": 1.9927,
+        "RMSE": 2.5953,
+        "cover80": 0.7977,
+        "cover95": 0.9211,
+        "brier": 0.3096,
+        "brier_formula": "二元口径(保持历史0.297)：tilt=((50-score100)/50)×0.35；p_up=max(.02,.30−tilt)/Σ；Brier=mean((p_up−1[ret>0])²)",
+        "brier_tri": 0.6726,
+        "brier_baseline": 0.6836,
+        "brier_baseline_probs": {
+          "up": 0.3,
+          "down": 0.32,
+          "flat": 0.38
+        },
+        "brier_better_than_baseline": true,
+        "brier_tri_formula": "对每条样本：p=_triple_probs(score100)；outcome=_bucket(ret,band)；Brier_i=Σ_c(p_c−1[outcome=c])²；Brier_tri=mean(Brier_i)；基准=固定先验(0.30/0.32/0.38)的同式均值",
+        "brier_three_classes": {
+          "labels": [
+            "up",
+            "down",
+            "flat"
+          ],
+          "outcome_counts": {
+            "up": 356,
+            "down": 225,
+            "flat": 205
+          },
+          "pair_rule": "涨=p_up/跌=p_down/震荡=p_flat；|ret|<=band→flat",
+          "per_class": {
+            "up": {
+              "n": 356,
+              "brier": 0.2641,
+              "brier_given_class": 0.583
+            },
+            "down": {
+              "n": 225,
+              "brier": 0.2029,
+              "brier_given_class": 0.7089
+            },
+            "flat": {
+              "n": 205,
+              "brier": 0.2056,
+              "brier_given_class": 0.7883
+            }
+          }
+        },
+        "probability_calibration_curve": {
+          "target_class": "up",
+          "rule": "按 p_up 分 5 桶(0-0.2/0.2-0.4/0.4-0.6/0.6-0.8/0.8-1.0)，每桶统计平均预测概率与实际涨频率；样本<5的桶标insufficient",
+          "bins": [
+            {
+              "bin": "[0.0,0.2)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.2,0.4)",
+              "n": 716,
+              "mean_pred": 0.3205,
+              "observed_freq": 0.4539,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.4,0.6)",
+              "n": 70,
+              "mean_pred": 0.4192,
+              "observed_freq": 0.4429,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.6,0.8)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.8,1.0)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            }
+          ],
+          "note": "校准曲线基于检验集333条三分类概率；与真实到期样本无关，不得当作真实验证。"
+        },
+        "brier_same_basis": {
+          "same_samples": true,
+          "same_labels": true,
+          "same_formula": true,
+          "n_samples": 786,
+          "label_rule": "outcome=_bucket(ret,band) 三类；模型/固定先验/多数类共用",
+          "formula": "Brier=mean_c(p_c−1[outcome=c])²；三方同式",
+          "model_probs": "p=_triple_probs(score100)",
+          "baseline_fixed_probs": {
+            "up": 0.3,
+            "down": 0.32,
+            "flat": 0.38
+          },
+          "baseline_majority_probs": {
+            "up": 1.0,
+            "down": 0.0,
+            "flat": 0.0
+          },
+          "note": "模型 Brier、固定先验基准、多数类基准在同一批样本上、用同一 outcome 标签与同一公式计算，仅概率来源不同。"
+        },
+        "brier_baseline_majority": 1.0941,
+        "brier_majority_label": "up",
+        "brier_better_than_majority": true,
+        "max_consecutive_errors": 27,
+        "strategy_return_pct": 2.9304
+      }
+    },
+    "30": {
+      "train": {
+        "samples": 747,
+        "hit_rate": 0.5689,
+        "hit_count": 425,
+        "valid_dir_samples": 747,
+        "direction_label": "pred=+1(看多)/-1(看空)；实际涨=ret>0/跌=ret<0；命中=pred*ret>0；方向阈值=0；neutral_band仅用于三分类Brier落桶",
+        "MAE": 4.5118,
+        "RMSE": 5.6424,
+        "cover80": 0.7309,
+        "cover95": 0.9116,
+        "brier": 0.3436,
+        "brier_formula": "二元口径(保持历史0.297)：tilt=((50-score100)/50)×0.35；p_up=max(.02,.30−tilt)/Σ；Brier=mean((p_up−1[ret>0])²)",
+        "brier_tri": 0.6771,
+        "brier_baseline": 0.6924,
+        "brier_baseline_probs": {
+          "up": 0.3,
+          "down": 0.32,
+          "flat": 0.38
+        },
+        "brier_better_than_baseline": true,
+        "brier_tri_formula": "对每条样本：p=_triple_probs(score100)；outcome=_bucket(ret,band)；Brier_i=Σ_c(p_c−1[outcome=c])²；Brier_tri=mean(Brier_i)；基准=固定先验(0.30/0.32/0.38)的同式均值",
+        "brier_three_classes": {
+          "labels": [
+            "up",
+            "down",
+            "flat"
+          ],
+          "outcome_counts": {
+            "up": 427,
+            "down": 150,
+            "flat": 170
+          },
+          "pair_rule": "涨=p_up/跌=p_down/震荡=p_flat；|ret|<=band→flat",
+          "per_class": {
+            "up": {
+              "n": 427,
+              "brier": 0.3107,
+              "brier_given_class": 0.5435
+            },
+            "down": {
+              "n": 150,
+              "brier": 0.1687,
+              "brier_given_class": 0.8402
+            },
+            "flat": {
+              "n": 170,
+              "brier": 0.1977,
+              "brier_given_class": 0.8686
+            }
+          }
+        },
+        "probability_calibration_curve": {
+          "target_class": "up",
+          "rule": "按 p_up 分 5 桶(0-0.2/0.2-0.4/0.4-0.6/0.6-0.8/0.8-1.0)，每桶统计平均预测概率与实际涨频率；样本<5的桶标insufficient",
+          "bins": [
+            {
+              "bin": "[0.0,0.2)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.2,0.4)",
+              "n": 678,
+              "mean_pred": 0.3179,
+              "observed_freq": 0.5767,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.4,0.6)",
+              "n": 69,
+              "mean_pred": 0.4194,
+              "observed_freq": 0.5217,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.6,0.8)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.8,1.0)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            }
+          ],
+          "note": "校准曲线基于检验集333条三分类概率；与真实到期样本无关，不得当作真实验证。"
+        },
+        "brier_same_basis": {
+          "same_samples": true,
+          "same_labels": true,
+          "same_formula": true,
+          "n_samples": 747,
+          "label_rule": "outcome=_bucket(ret,band) 三类；模型/固定先验/多数类共用",
+          "formula": "Brier=mean_c(p_c−1[outcome=c])²；三方同式",
+          "model_probs": "p=_triple_probs(score100)",
+          "baseline_fixed_probs": {
+            "up": 0.3,
+            "down": 0.32,
+            "flat": 0.38
+          },
+          "baseline_majority_probs": {
+            "up": 1.0,
+            "down": 0.0,
+            "flat": 0.0
+          },
+          "note": "模型 Brier、固定先验基准、多数类基准在同一批样本上、用同一 outcome 标签与同一公式计算，仅概率来源不同。"
+        },
+        "brier_baseline_majority": 0.8568,
+        "brier_majority_label": "up",
+        "brier_better_than_majority": true,
+        "max_consecutive_errors": 42,
+        "strategy_return_pct": 8.1193
+      },
+      "test": {
+        "samples": 333,
+        "hit_rate": 0.5826,
+        "hit_count": 194,
+        "valid_dir_samples": 333,
+        "direction_label": "pred=+1(看多)/-1(看空)；实际涨=ret>0/跌=ret<0；命中=pred*ret>0；方向阈值=0；neutral_band仅用于三分类Brier落桶",
+        "MAE": 8.2737,
+        "RMSE": 9.5801,
+        "cover80": 0.6637,
+        "cover95": 0.8589,
+        "brier": 0.2929,
+        "brier_formula": "二元口径(保持历史0.297)：tilt=((50-score100)/50)×0.35；p_up=max(.02,.30−tilt)/Σ；Brier=mean((p_up−1[ret>0])²)",
+        "brier_tri": 0.6989,
+        "brier_baseline": 0.7098,
+        "brier_baseline_probs": {
+          "up": 0.3,
+          "down": 0.32,
+          "flat": 0.38
+        },
+        "brier_better_than_baseline": true,
+        "brier_tri_formula": "对每条样本：p=_triple_probs(score100)；outcome=_bucket(ret,band)；Brier_i=Σ_c(p_c−1[outcome=c])²；Brier_tri=mean(Brier_i)；基准=固定先验(0.30/0.32/0.38)的同式均值",
+        "brier_three_classes": {
+          "labels": [
+            "up",
+            "down",
+            "flat"
+          ],
+          "outcome_counts": {
+            "up": 168,
+            "down": 145,
+            "flat": 20
+          },
+          "pair_rule": "涨=p_up/跌=p_down/震荡=p_flat；|ret|<=band→flat",
+          "per_class": {
+            "up": {
+              "n": 168,
+              "brier": 0.2798,
+              "brier_given_class": 0.5545
+            },
+            "down": {
+              "n": 145,
+              "brier": 0.2669,
+              "brier_given_class": 0.6129
+            },
+            "flat": {
+              "n": 20,
+              "brier": 0.1522,
+              "brier_given_class": 2.5344
+            }
+          }
+        },
+        "probability_calibration_curve": {
+          "target_class": "up",
+          "rule": "按 p_up 分 5 桶(0-0.2/0.2-0.4/0.4-0.6/0.6-0.8/0.8-1.0)，每桶统计平均预测概率与实际涨频率；样本<5的桶标insufficient",
+          "bins": [
+            {
+              "bin": "[0.0,0.2)",
+              "n": 3,
+              "mean_pred": 0.1977,
+              "observed_freq": 0.0,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.2,0.4)",
+              "n": 261,
+              "mean_pred": 0.307,
+              "observed_freq": 0.5057,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.4,0.6)",
+              "n": 69,
+              "mean_pred": 0.4367,
+              "observed_freq": 0.5217,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.6,0.8)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.8,1.0)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            }
+          ],
+          "note": "校准曲线基于检验集333条三分类概率；与真实到期样本无关，不得当作真实验证。"
+        },
+        "brier_same_basis": {
+          "same_samples": true,
+          "same_labels": true,
+          "same_formula": true,
+          "n_samples": 333,
+          "label_rule": "outcome=_bucket(ret,band) 三类；模型/固定先验/多数类共用",
+          "formula": "Brier=mean_c(p_c−1[outcome=c])²；三方同式",
+          "model_probs": "p=_triple_probs(score100)",
+          "baseline_fixed_probs": {
+            "up": 0.3,
+            "down": 0.32,
+            "flat": 0.38
+          },
+          "baseline_majority_probs": {
+            "up": 1.0,
+            "down": 0.0,
+            "flat": 0.0
+          },
+          "note": "模型 Brier、固定先验基准、多数类基准在同一批样本上、用同一 outcome 标签与同一公式计算，仅概率来源不同。"
+        },
+        "brier_baseline_majority": 0.991,
+        "brier_majority_label": "up",
+        "brier_better_than_majority": true,
+        "max_consecutive_errors": 33,
+        "strategy_return_pct": 5.0028
+      },
+      "all": {
+        "samples": 1110,
+        "hit_rate": 0.5721,
+        "hit_count": 635,
+        "valid_dir_samples": 1110,
+        "direction_label": "pred=+1(看多)/-1(看空)；实际涨=ret>0/跌=ret<0；命中=pred*ret>0；方向阈值=0；neutral_band仅用于三分类Brier落桶",
+        "MAE": 5.5722,
+        "RMSE": 7.0077,
+        "cover80": 0.718,
+        "cover95": 0.8982,
+        "brier": 0.3264,
+        "brier_formula": "二元口径(保持历史0.297)：tilt=((50-score100)/50)×0.35；p_up=max(.02,.30−tilt)/Σ；Brier=mean((p_up−1[ret>0])²)",
+        "brier_tri": 0.6826,
+        "brier_baseline": 0.6957,
+        "brier_baseline_probs": {
+          "up": 0.3,
+          "down": 0.32,
+          "flat": 0.38
+        },
+        "brier_better_than_baseline": true,
+        "brier_tri_formula": "对每条样本：p=_triple_probs(score100)；outcome=_bucket(ret,band)；Brier_i=Σ_c(p_c−1[outcome=c])²；Brier_tri=mean(Brier_i)；基准=固定先验(0.30/0.32/0.38)的同式均值",
+        "brier_three_classes": {
+          "labels": [
+            "up",
+            "down",
+            "flat"
+          ],
+          "outcome_counts": {
+            "up": 600,
+            "down": 300,
+            "flat": 210
+          },
+          "pair_rule": "涨=p_up/跌=p_down/震荡=p_flat；|ret|<=band→flat",
+          "per_class": {
+            "up": {
+              "n": 600,
+              "brier": 0.2979,
+              "brier_given_class": 0.5511
+            },
+            "down": {
+              "n": 300,
+              "brier": 0.1975,
+              "brier_given_class": 0.7308
+            },
+            "flat": {
+              "n": 210,
+              "brier": 0.1871,
+              "brier_given_class": 0.9892
+            }
+          }
+        },
+        "probability_calibration_curve": {
+          "target_class": "up",
+          "rule": "按 p_up 分 5 桶(0-0.2/0.2-0.4/0.4-0.6/0.6-0.8/0.8-1.0)，每桶统计平均预测概率与实际涨频率；样本<5的桶标insufficient",
+          "bins": [
+            {
+              "bin": "[0.0,0.2)",
+              "n": 3,
+              "mean_pred": 0.1977,
+              "observed_freq": 0.0,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.2,0.4)",
+              "n": 968,
+              "mean_pred": 0.3168,
+              "observed_freq": 0.5455,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.4,0.6)",
+              "n": 139,
+              "mean_pred": 0.4279,
+              "observed_freq": 0.518,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.6,0.8)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.8,1.0)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            }
+          ],
+          "note": "校准曲线基于检验集333条三分类概率；与真实到期样本无关，不得当作真实验证。"
+        },
+        "brier_same_basis": {
+          "same_samples": true,
+          "same_labels": true,
+          "same_formula": true,
+          "n_samples": 1110,
+          "label_rule": "outcome=_bucket(ret,band) 三类；模型/固定先验/多数类共用",
+          "formula": "Brier=mean_c(p_c−1[outcome=c])²；三方同式",
+          "model_probs": "p=_triple_probs(score100)",
+          "baseline_fixed_probs": {
+            "up": 0.3,
+            "down": 0.32,
+            "flat": 0.38
+          },
+          "baseline_majority_probs": {
+            "up": 1.0,
+            "down": 0.0,
+            "flat": 0.0
+          },
+          "note": "模型 Brier、固定先验基准、多数类基准在同一批样本上、用同一 outcome 标签与同一公式计算，仅概率来源不同。"
+        },
+        "brier_baseline_majority": 0.9189,
+        "brier_majority_label": "up",
+        "brier_better_than_majority": true,
+        "max_consecutive_errors": 42,
+        "strategy_return_pct": 13.1674
+      },
+      "split_date": "2025-05-30",
+      "n_train": 747,
+      "n_test": 333,
+      "purge": {
+        "rule": "训练样本实际到期日 < 检验集首个预测日；到期日>=检验起点的训练样本全部剔除",
+        "split_date": "2025-07-11",
+        "test_start_date": "2025-07-14",
+        "raw_train_n": 777,
+        "train_n": 747,
+        "purged_n": 30,
+        "purged_samples": [
+          {
+            "prediction_date": "2025-06-02",
+            "expiry_date": "2025-07-14"
+          },
+          {
+            "prediction_date": "2025-06-03",
+            "expiry_date": "2025-07-15"
+          },
+          {
+            "prediction_date": "2025-06-04",
+            "expiry_date": "2025-07-16"
+          },
+          {
+            "prediction_date": "2025-06-05",
+            "expiry_date": "2025-07-17"
+          },
+          {
+            "prediction_date": "2025-06-06",
+            "expiry_date": "2025-07-18"
+          },
+          {
+            "prediction_date": "2025-06-09",
+            "expiry_date": "2025-07-21"
+          },
+          {
+            "prediction_date": "2025-06-10",
+            "expiry_date": "2025-07-22"
+          },
+          {
+            "prediction_date": "2025-06-11",
+            "expiry_date": "2025-07-23"
+          },
+          {
+            "prediction_date": "2025-06-12",
+            "expiry_date": "2025-07-24"
+          },
+          {
+            "prediction_date": "2025-06-13",
+            "expiry_date": "2025-07-25"
+          },
+          {
+            "prediction_date": "2025-06-16",
+            "expiry_date": "2025-07-28"
+          },
+          {
+            "prediction_date": "2025-06-17",
+            "expiry_date": "2025-07-29"
+          },
+          {
+            "prediction_date": "2025-06-18",
+            "expiry_date": "2025-07-30"
+          },
+          {
+            "prediction_date": "2025-06-19",
+            "expiry_date": "2025-07-31"
+          },
+          {
+            "prediction_date": "2025-06-20",
+            "expiry_date": "2025-08-01"
+          },
+          {
+            "prediction_date": "2025-06-23",
+            "expiry_date": "2025-08-04"
+          },
+          {
+            "prediction_date": "2025-06-24",
+            "expiry_date": "2025-08-05"
+          },
+          {
+            "prediction_date": "2025-06-25",
+            "expiry_date": "2025-08-06"
+          },
+          {
+            "prediction_date": "2025-06-26",
+            "expiry_date": "2025-08-07"
+          },
+          {
+            "prediction_date": "2025-06-27",
+            "expiry_date": "2025-08-08"
+          },
+          {
+            "prediction_date": "2025-06-30",
+            "expiry_date": "2025-08-11"
+          },
+          {
+            "prediction_date": "2025-07-01",
+            "expiry_date": "2025-08-12"
+          },
+          {
+            "prediction_date": "2025-07-02",
+            "expiry_date": "2025-08-13"
+          },
+          {
+            "prediction_date": "2025-07-03",
+            "expiry_date": "2025-08-14"
+          },
+          {
+            "prediction_date": "2025-07-04",
+            "expiry_date": "2025-08-15"
+          },
+          {
+            "prediction_date": "2025-07-07",
+            "expiry_date": "2025-08-18"
+          },
+          {
+            "prediction_date": "2025-07-08",
+            "expiry_date": "2025-08-19"
+          },
+          {
+            "prediction_date": "2025-07-09",
+            "expiry_date": "2025-08-20"
+          },
+          {
+            "prediction_date": "2025-07-10",
+            "expiry_date": "2025-08-21"
+          },
+          {
+            "prediction_date": "2025-07-11",
+            "expiry_date": "2025-08-22"
+          }
+        ],
+        "label_leak_after_purge": false,
+        "raw_train_hash": "sha256:476684950331a133"
+      },
+      "metrics_before_purge": {
+        "samples": 777,
+        "hit_rate": 0.5676,
+        "hit_count": 441,
+        "valid_dir_samples": 777,
+        "direction_label": "pred=+1(看多)/-1(看空)；实际涨=ret>0/跌=ret<0；命中=pred*ret>0；方向阈值=0；neutral_band仅用于三分类Brier落桶",
+        "MAE": 4.4144,
+        "RMSE": 5.5517,
+        "cover80": 0.7413,
+        "cover95": 0.9151,
+        "brier": 0.3408,
+        "brier_formula": "二元口径(保持历史0.297)：tilt=((50-score100)/50)×0.35；p_up=max(.02,.30−tilt)/Σ；Brier=mean((p_up−1[ret>0])²)",
+        "brier_tri": 0.6756,
+        "brier_baseline": 0.6897,
+        "brier_baseline_probs": {
+          "up": 0.3,
+          "down": 0.32,
+          "flat": 0.38
+        },
+        "brier_better_than_baseline": true,
+        "brier_tri_formula": "对每条样本：p=_triple_probs(score100)；outcome=_bucket(ret,band)；Brier_i=Σ_c(p_c−1[outcome=c])²；Brier_tri=mean(Brier_i)；基准=固定先验(0.30/0.32/0.38)的同式均值",
+        "brier_three_classes": {
+          "labels": [
+            "up",
+            "down",
+            "flat"
+          ],
+          "outcome_counts": {
+            "up": 432,
+            "down": 155,
+            "flat": 190
+          },
+          "pair_rule": "涨=p_up/跌=p_down/震荡=p_flat；|ret|<=band→flat",
+          "per_class": {
+            "up": {
+              "n": 432,
+              "brier": 0.3057,
+              "brier_given_class": 0.5498
+            },
+            "down": {
+              "n": 155,
+              "brier": 0.1678,
+              "brier_given_class": 0.8411
+            },
+            "flat": {
+              "n": 190,
+              "brier": 0.2021,
+              "brier_given_class": 0.8265
+            }
+          }
+        },
+        "probability_calibration_curve": {
+          "target_class": "up",
+          "rule": "按 p_up 分 5 桶(0-0.2/0.2-0.4/0.4-0.6/0.6-0.8/0.8-1.0)，每桶统计平均预测概率与实际涨频率；样本<5的桶标insufficient",
+          "bins": [
+            {
+              "bin": "[0.0,0.2)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.2,0.4)",
+              "n": 707,
+              "mean_pred": 0.3204,
+              "observed_freq": 0.5601,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.4,0.6)",
+              "n": 70,
+              "mean_pred": 0.4192,
+              "observed_freq": 0.5143,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.6,0.8)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.8,1.0)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            }
+          ],
+          "note": "校准曲线基于检验集333条三分类概率；与真实到期样本无关，不得当作真实验证。"
+        },
+        "brier_same_basis": {
+          "same_samples": true,
+          "same_labels": true,
+          "same_formula": true,
+          "n_samples": 777,
+          "label_rule": "outcome=_bucket(ret,band) 三类；模型/固定先验/多数类共用",
+          "formula": "Brier=mean_c(p_c−1[outcome=c])²；三方同式",
+          "model_probs": "p=_triple_probs(score100)",
+          "baseline_fixed_probs": {
+            "up": 0.3,
+            "down": 0.32,
+            "flat": 0.38
+          },
+          "baseline_majority_probs": {
+            "up": 1.0,
+            "down": 0.0,
+            "flat": 0.0
+          },
+          "note": "模型 Brier、固定先验基准、多数类基准在同一批样本上、用同一 outcome 标签与同一公式计算，仅概率来源不同。"
+        },
+        "brier_baseline_majority": 0.888,
+        "brier_majority_label": "up",
+        "brier_better_than_majority": true,
+        "max_consecutive_errors": 42,
+        "strategy_return_pct": 8.1646
+      },
+      "metrics_after_purge": {
+        "samples": 747,
+        "hit_rate": 0.5689,
+        "hit_count": 425,
+        "valid_dir_samples": 747,
+        "direction_label": "pred=+1(看多)/-1(看空)；实际涨=ret>0/跌=ret<0；命中=pred*ret>0；方向阈值=0；neutral_band仅用于三分类Brier落桶",
+        "MAE": 4.5118,
+        "RMSE": 5.6424,
+        "cover80": 0.7309,
+        "cover95": 0.9116,
+        "brier": 0.3436,
+        "brier_formula": "二元口径(保持历史0.297)：tilt=((50-score100)/50)×0.35；p_up=max(.02,.30−tilt)/Σ；Brier=mean((p_up−1[ret>0])²)",
+        "brier_tri": 0.6771,
+        "brier_baseline": 0.6924,
+        "brier_baseline_probs": {
+          "up": 0.3,
+          "down": 0.32,
+          "flat": 0.38
+        },
+        "brier_better_than_baseline": true,
+        "brier_tri_formula": "对每条样本：p=_triple_probs(score100)；outcome=_bucket(ret,band)；Brier_i=Σ_c(p_c−1[outcome=c])²；Brier_tri=mean(Brier_i)；基准=固定先验(0.30/0.32/0.38)的同式均值",
+        "brier_three_classes": {
+          "labels": [
+            "up",
+            "down",
+            "flat"
+          ],
+          "outcome_counts": {
+            "up": 427,
+            "down": 150,
+            "flat": 170
+          },
+          "pair_rule": "涨=p_up/跌=p_down/震荡=p_flat；|ret|<=band→flat",
+          "per_class": {
+            "up": {
+              "n": 427,
+              "brier": 0.3107,
+              "brier_given_class": 0.5435
+            },
+            "down": {
+              "n": 150,
+              "brier": 0.1687,
+              "brier_given_class": 0.8402
+            },
+            "flat": {
+              "n": 170,
+              "brier": 0.1977,
+              "brier_given_class": 0.8686
+            }
+          }
+        },
+        "probability_calibration_curve": {
+          "target_class": "up",
+          "rule": "按 p_up 分 5 桶(0-0.2/0.2-0.4/0.4-0.6/0.6-0.8/0.8-1.0)，每桶统计平均预测概率与实际涨频率；样本<5的桶标insufficient",
+          "bins": [
+            {
+              "bin": "[0.0,0.2)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.2,0.4)",
+              "n": 678,
+              "mean_pred": 0.3179,
+              "observed_freq": 0.5767,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.4,0.6)",
+              "n": 69,
+              "mean_pred": 0.4194,
+              "observed_freq": 0.5217,
+              "status": "ok"
+            },
+            {
+              "bin": "[0.6,0.8)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            },
+            {
+              "bin": "[0.8,1.0)",
+              "n": 0,
+              "mean_pred": null,
+              "observed_freq": null,
+              "status": "insufficient"
+            }
+          ],
+          "note": "校准曲线基于检验集333条三分类概率；与真实到期样本无关，不得当作真实验证。"
+        },
+        "brier_same_basis": {
+          "same_samples": true,
+          "same_labels": true,
+          "same_formula": true,
+          "n_samples": 747,
+          "label_rule": "outcome=_bucket(ret,band) 三类；模型/固定先验/多数类共用",
+          "formula": "Brier=mean_c(p_c−1[outcome=c])²；三方同式",
+          "model_probs": "p=_triple_probs(score100)",
+          "baseline_fixed_probs": {
+            "up": 0.3,
+            "down": 0.32,
+            "flat": 0.38
+          },
+          "baseline_majority_probs": {
+            "up": 1.0,
+            "down": 0.0,
+            "flat": 0.0
+          },
+          "note": "模型 Brier、固定先验基准、多数类基准在同一批样本上、用同一 outcome 标签与同一公式计算，仅概率来源不同。"
+        },
+        "brier_baseline_majority": 0.8568,
+        "brier_majority_label": "up",
+        "brier_better_than_majority": true,
+        "max_consecutive_errors": 42,
+        "strategy_return_pct": 8.1193
+      }
+    }
+  },
+  "calibration": {
+    "h1": {
+      "z80": 1.24,
+      "z95": 2.12,
+      "cover80_before": 0.8121,
+      "cover95_before": 0.9289,
+      "cover80_after": 0.7998,
+      "cover95_after": 0.9421,
+      "fit_scope": {
+        "z_fit_on": "train_only_purged",
+        "raw_train_samples": 797,
+        "train_samples": 796,
+        "test_samples": 342,
+        "purged_n": 1,
+        "test_start_date": "2025-08-11",
+        "label_leak_after_purge": false,
+        "fit_start_date": "2022-07-08",
+        "fit_end_date": "2025-08-07",
+        "fit_rule": "Purged Time Split：先按时间70/30切分，再剔除到期日>=检验起点的训练样本；z80/z95/prob_bases 只用 purge 后训练集",
+        "train_cover95": 0.9497,
+        "test_cover95_independent": 0.924,
+        "test_used_in_fit": false,
+        "data_sha256": "sha256:b0a91a5c16668408"
+      },
+      "z80_before_purge": 1.25,
+      "z95_before_purge": 2.12,
+      "purge": {
+        "rule": "训练样本实际到期日 < 检验集首个预测日；到期日>=检验起点的训练样本全部剔除",
+        "split_date": "2025-08-08",
+        "test_start_date": "2025-08-11",
+        "raw_train_n": 797,
+        "train_n": 796,
+        "purged_n": 1,
+        "purged_samples": [
+          {
+            "prediction_date": "2025-08-08",
+            "expiry_date": "2025-08-11"
+          }
+        ],
+        "label_leak_after_purge": false,
+        "raw_train_hash": "sha256:a22aacb1f143a023"
+      },
+      "full_replay_diagnostic": {
+        "z80": 1.24,
+        "z95": 2.27,
+        "source": "full_replay_diagnostic",
+        "fit_range": [
+          "2022-07-08",
+          "2026-12-04"
+        ],
+        "sample_count": 1139,
+        "data_sha256": "sha256:bb32906046bd2638",
+        "cover80_in_sample": 0.7998,
+        "cover95_in_sample": 0.9508,
+        "status": "in_sample_diagnostic_not_independent_test",
+        "note": "全部回放样本拟合所得，仅作样本内回放诊断；不得称为检验集独立结果，也不得覆盖 train_only 冻结参数。"
+      }
+    },
+    "h3": {
+      "z80": 1.31,
+      "z95": 2.27,
+      "cover80_before": 0.7863,
+      "cover95_before": 0.9164,
+      "cover80_after": 0.7933,
+      "cover95_after": 0.9393,
+      "fit_scope": {
+        "z_fit_on": "train_only_purged",
+        "raw_train_samples": 795,
+        "train_samples": 792,
+        "test_samples": 342,
+        "purged_n": 3,
+        "test_start_date": "2025-08-07",
+        "label_leak_after_purge": false,
+        "fit_start_date": "2022-07-08",
+        "fit_end_date": "2025-08-01",
+        "fit_rule": "Purged Time Split：先按时间70/30切分，再剔除到期日>=检验起点的训练样本；z80/z95/prob_bases 只用 purge 后训练集",
+        "train_cover95": 0.9495,
+        "test_cover95_independent": 0.9152,
+        "test_used_in_fit": false,
+        "data_sha256": "sha256:f87091081d0212cf"
+      },
+      "z80_before_purge": 1.28,
+      "z95_before_purge": 2.27,
+      "purge": {
+        "rule": "训练样本实际到期日 < 检验集首个预测日；到期日>=检验起点的训练样本全部剔除",
+        "split_date": "2025-08-06",
+        "test_start_date": "2025-08-07",
+        "raw_train_n": 795,
+        "train_n": 792,
+        "purged_n": 3,
+        "purged_samples": [
+          {
+            "prediction_date": "2025-08-04",
+            "expiry_date": "2025-08-07"
+          },
+          {
+            "prediction_date": "2025-08-05",
+            "expiry_date": "2025-08-08"
+          },
+          {
+            "prediction_date": "2025-08-06",
+            "expiry_date": "2025-08-11"
+          }
+        ],
+        "label_leak_after_purge": false,
+        "raw_train_hash": "sha256:87ae8c36139de29d"
+      },
+      "full_replay_diagnostic": {
+        "z80": 1.34,
+        "z95": 2.38,
+        "source": "full_replay_diagnostic",
+        "fit_range": [
+          "2022-07-08",
+          "2026-12-02"
+        ],
+        "sample_count": 1137,
+        "data_sha256": "sha256:a83c17a0ff37c8dd",
+        "cover80_in_sample": 0.7986,
+        "cover95_in_sample": 0.949,
+        "status": "in_sample_diagnostic_not_independent_test",
+        "note": "全部回放样本拟合所得，仅作样本内回放诊断；不得称为检验集独立结果，也不得覆盖 train_only 冻结参数。"
+      }
+    },
+    "h7": {
+      "z80": 1.29,
+      "z95": 2.45,
+      "cover80_before": 0.7838,
+      "cover95_before": 0.9126,
+      "cover80_after": 0.7873,
+      "cover95_after": 0.9435,
+      "fit_scope": {
+        "z_fit_on": "train_only_purged",
+        "raw_train_samples": 793,
+        "train_samples": 786,
+        "test_samples": 340,
+        "purged_n": 7,
+        "test_start_date": "2025-08-05",
+        "label_leak_after_purge": false,
+        "fit_start_date": "2022-07-08",
+        "fit_end_date": "2025-07-24",
+        "fit_rule": "Purged Time Split：先按时间70/30切分，再剔除到期日>=检验起点的训练样本；z80/z95/prob_bases 只用 purge 后训练集",
+        "train_cover95": 0.9504,
+        "test_cover95_independent": 0.9265,
+        "test_used_in_fit": false,
+        "data_sha256": "sha256:f811e2f64b669aac"
+      },
+      "z80_before_purge": 1.29,
+      "z95_before_purge": 2.44,
+      "purge": {
+        "rule": "训练样本实际到期日 < 检验集首个预测日；到期日>=检验起点的训练样本全部剔除",
+        "split_date": "2025-08-04",
+        "test_start_date": "2025-08-05",
+        "raw_train_n": 793,
+        "train_n": 786,
+        "purged_n": 7,
+        "purged_samples": [
+          {
+            "prediction_date": "2025-07-25",
+            "expiry_date": "2025-08-05"
+          },
+          {
+            "prediction_date": "2025-07-28",
+            "expiry_date": "2025-08-06"
+          },
+          {
+            "prediction_date": "2025-07-29",
+            "expiry_date": "2025-08-07"
+          },
+          {
+            "prediction_date": "2025-07-30",
+            "expiry_date": "2025-08-08"
+          },
+          {
+            "prediction_date": "2025-07-31",
+            "expiry_date": "2025-08-11"
+          },
+          {
+            "prediction_date": "2025-08-01",
+            "expiry_date": "2025-08-12"
+          },
+          {
+            "prediction_date": "2025-08-04",
+            "expiry_date": "2025-08-13"
+          }
+        ],
+        "label_leak_after_purge": false,
+        "raw_train_hash": "sha256:e2218a6b65317686"
+      },
+      "full_replay_diagnostic": {
+        "z80": 1.34,
+        "z95": 2.61,
+        "source": "full_replay_diagnostic",
+        "fit_range": [
+          "2022-07-08",
+          "2026-11-26"
+        ],
+        "sample_count": 1133,
+        "data_sha256": "sha256:98e2e9ec6f432d09",
+        "cover80_in_sample": 0.7979,
+        "cover95_in_sample": 0.9506,
+        "status": "in_sample_diagnostic_not_independent_test",
+        "note": "全部回放样本拟合所得，仅作样本内回放诊断；不得称为检验集独立结果，也不得覆盖 train_only 冻结参数。"
+      }
+    },
+    "h30": {
+      "z80": 1.43,
+      "z95": 2.33,
+      "cover80_before": 0.718,
+      "cover95_before": 0.8982,
+      "cover80_after": 0.7766,
+      "cover95_after": 0.9405,
+      "fit_scope": {
+        "z_fit_on": "train_only_purged",
+        "raw_train_samples": 777,
+        "train_samples": 747,
+        "test_samples": 333,
+        "purged_n": 30,
+        "test_start_date": "2025-07-14",
+        "label_leak_after_purge": false,
+        "fit_start_date": "2022-07-08",
+        "fit_end_date": "2025-05-30",
+        "fit_rule": "Purged Time Split：先按时间70/30切分，再剔除到期日>=检验起点的训练样本；z80/z95/prob_bases 只用 purge 后训练集",
+        "train_cover95": 0.9505,
+        "test_cover95_independent": 0.9129,
+        "test_used_in_fit": false,
+        "data_sha256": "sha256:2e4d68ccbe5eec0e"
+      },
+      "z80_before_purge": 1.42,
+      "z95_before_purge": 2.31,
+      "purge": {
+        "rule": "训练样本实际到期日 < 检验集首个预测日；到期日>=检验起点的训练样本全部剔除",
+        "split_date": "2025-07-11",
+        "test_start_date": "2025-07-14",
+        "raw_train_n": 777,
+        "train_n": 747,
+        "purged_n": 30,
+        "purged_samples": [
+          {
+            "prediction_date": "2025-06-02",
+            "expiry_date": "2025-07-14"
+          },
+          {
+            "prediction_date": "2025-06-03",
+            "expiry_date": "2025-07-15"
+          },
+          {
+            "prediction_date": "2025-06-04",
+            "expiry_date": "2025-07-16"
+          },
+          {
+            "prediction_date": "2025-06-05",
+            "expiry_date": "2025-07-17"
+          },
+          {
+            "prediction_date": "2025-06-06",
+            "expiry_date": "2025-07-18"
+          },
+          {
+            "prediction_date": "2025-06-09",
+            "expiry_date": "2025-07-21"
+          },
+          {
+            "prediction_date": "2025-06-10",
+            "expiry_date": "2025-07-22"
+          },
+          {
+            "prediction_date": "2025-06-11",
+            "expiry_date": "2025-07-23"
+          },
+          {
+            "prediction_date": "2025-06-12",
+            "expiry_date": "2025-07-24"
+          },
+          {
+            "prediction_date": "2025-06-13",
+            "expiry_date": "2025-07-25"
+          },
+          {
+            "prediction_date": "2025-06-16",
+            "expiry_date": "2025-07-28"
+          },
+          {
+            "prediction_date": "2025-06-17",
+            "expiry_date": "2025-07-29"
+          },
+          {
+            "prediction_date": "2025-06-18",
+            "expiry_date": "2025-07-30"
+          },
+          {
+            "prediction_date": "2025-06-19",
+            "expiry_date": "2025-07-31"
+          },
+          {
+            "prediction_date": "2025-06-20",
+            "expiry_date": "2025-08-01"
+          },
+          {
+            "prediction_date": "2025-06-23",
+            "expiry_date": "2025-08-04"
+          },
+          {
+            "prediction_date": "2025-06-24",
+            "expiry_date": "2025-08-05"
+          },
+          {
+            "prediction_date": "2025-06-25",
+            "expiry_date": "2025-08-06"
+          },
+          {
+            "prediction_date": "2025-06-26",
+            "expiry_date": "2025-08-07"
+          },
+          {
+            "prediction_date": "2025-06-27",
+            "expiry_date": "2025-08-08"
+          },
+          {
+            "prediction_date": "2025-06-30",
+            "expiry_date": "2025-08-11"
+          },
+          {
+            "prediction_date": "2025-07-01",
+            "expiry_date": "2025-08-12"
+          },
+          {
+            "prediction_date": "2025-07-02",
+            "expiry_date": "2025-08-13"
+          },
+          {
+            "prediction_date": "2025-07-03",
+            "expiry_date": "2025-08-14"
+          },
+          {
+            "prediction_date": "2025-07-04",
+            "expiry_date": "2025-08-15"
+          },
+          {
+            "prediction_date": "2025-07-07",
+            "expiry_date": "2025-08-18"
+          },
+          {
+            "prediction_date": "2025-07-08",
+            "expiry_date": "2025-08-19"
+          },
+          {
+            "prediction_date": "2025-07-09",
+            "expiry_date": "2025-08-20"
+          },
+          {
+            "prediction_date": "2025-07-10",
+            "expiry_date": "2025-08-21"
+          },
+          {
+            "prediction_date": "2025-07-11",
+            "expiry_date": "2025-08-22"
+          }
+        ],
+        "label_leak_after_purge": false,
+        "raw_train_hash": "sha256:476684950331a133"
+      },
+      "full_replay_diagnostic": {
+        "z80": 1.48,
+        "z95": 2.47,
+        "source": "full_replay_diagnostic",
+        "fit_range": [
+          "2022-07-08",
+          "2026-10-26"
+        ],
+        "sample_count": 1110,
+        "data_sha256": "sha256:fb3d81aa295751fb",
+        "cover80_in_sample": 0.7982,
+        "cover95_in_sample": 0.9505,
+        "status": "in_sample_diagnostic_not_independent_test",
+        "note": "全部回放样本拟合所得，仅作样本内回放诊断；不得称为检验集独立结果，也不得覆盖 train_only 冻结参数。"
+      }
+    }
+  },
+  "monitor": {
+    "status": "degraded",
+    "confidence_factor": 0.75,
+    "issues": [
+      "Brier Score偏高(0.293)"
+    ],
+    "test_hit_30d": 0.5826,
+    "test_cover95_30d": 0.9129129129129129,
+    "test_brier_30d": 0.2929,
+    "test_cover95_theory_z": 0.8589,
+    "frozen_z95": 2.33,
+    "frozen_params_version": "fp-e20912ea59d5",
+    "nonoverlap_test_30d": {
+      "status": "ok",
+      "status_label": "非重叠检验集指标",
+      "sample_count": 11,
+      "step_days": 30,
+      "selection_rule": "按预测窗口 [prediction_date, expiry_date] 判断：上一样本到期日 < 下一样本预测日才入选；不按记录序号抽取。",
+      "z_source": "Purged 训练冻结 z95=2.33（版本 fp-e20912ea59d5）",
+      "z_parameter": {
+        "name": "z95_train_only_purged",
+        "value": 2.33,
+        "source": "train_only_purged",
+        "frozen_params_version": "fp-e20912ea59d5",
+        "fit_range": [
+          "2022-07-08",
+          "2025-05-30"
+        ],
+        "data_sha256": "sha256:2e4d68ccbe5eec0e",
+        "fingerprint": "sha256:b2ddbf9c26815546",
+        "purge_rule": "Purged Time Split：先按时间70/30切分，再剔除到期日>=检验起点的训练样本；z80/z95/prob_bases 只用 purge 后训练集",
+        "note": "非重叠95%覆盖率只用此冻结参数；参数在检验开始前已冻结，版本/数据哈希/指纹与 calib.json 一致。"
+      },
+      "cover95": 0.9090909090909091,
+      "cover95_hit_count": 10,
+      "cover95_ci95": [
+        0.6226,
+        0.9838
+      ],
+      "hit_rate": 0.6364,
+      "hit_count": 7,
+      "valid_dir_samples": 11,
+      "detail": [
+        {
+          "prediction_date": "2025-07-14",
+          "expiry_date": "2025-08-25",
+          "prediction_price": 3343.31,
+          "actual_price": 3365.55,
+          "actual_return_pct": 0.6652,
+          "direction": "看多",
+          "direction_hit": true,
+          "interval_hit_95": true,
+          "sig_t": 0.05249
+        },
+        {
+          "prediction_date": "2025-08-26",
+          "expiry_date": "2025-10-07",
+          "prediction_price": 3393.43,
+          "actual_price": 3984.34,
+          "actual_return_pct": 17.4134,
+          "direction": "看多",
+          "direction_hit": true,
+          "interval_hit_95": false,
+          "sig_t": 0.04468
+        },
+        {
+          "prediction_date": "2025-10-08",
+          "expiry_date": "2025-11-19",
+          "prediction_price": 4041.45,
+          "actual_price": 4077.74,
+          "actual_return_pct": 0.8979,
+          "direction": "看多",
+          "direction_hit": true,
+          "interval_hit_95": true,
+          "sig_t": 0.03954
+        },
+        {
+          "prediction_date": "2025-11-20",
+          "expiry_date": "2026-01-05",
+          "prediction_price": 4077.17,
+          "actual_price": 4448.82,
+          "actual_return_pct": 9.1154,
+          "direction": "看多",
+          "direction_hit": true,
+          "interval_hit_95": true,
+          "sig_t": 0.09242
+        },
+        {
+          "prediction_date": "2026-01-06",
+          "expiry_date": "2026-02-17",
+          "prediction_price": 4494.58,
+          "actual_price": 4878.57,
+          "actual_return_pct": 8.5434,
+          "direction": "看多",
+          "direction_hit": true,
+          "interval_hit_95": true,
+          "sig_t": 0.06453
+        },
+        {
+          "prediction_date": "2026-02-18",
+          "expiry_date": "2026-04-01",
+          "prediction_price": 4976.09,
+          "actual_price": 4758.1,
+          "actual_return_pct": -4.3807,
+          "direction": "看多",
+          "direction_hit": false,
+          "interval_hit_95": true,
+          "sig_t": 0.15335
+        },
+        {
+          "prediction_date": "2026-04-02",
+          "expiry_date": "2026-05-15",
+          "prediction_price": 4675.99,
+          "actual_price": 4538.18,
+          "actual_return_pct": -2.9472,
+          "direction": "看多",
+          "direction_hit": false,
+          "interval_hit_95": true,
+          "sig_t": 0.11254
+        },
+        {
+          "prediction_date": "2026-05-18",
+          "expiry_date": "2026-06-29",
+          "prediction_price": 4566.02,
+          "actual_price": 4016.45,
+          "actual_return_pct": -12.0361,
+          "direction": "看多",
+          "direction_hit": false,
+          "interval_hit_95": true,
+          "sig_t": 0.07972
+        },
+        {
+          "prediction_date": "2026-06-30",
+          "expiry_date": "2026-08-11",
+          "prediction_price": 4007.28,
+          "actual_price": 4368.0,
+          "actual_return_pct": 9.0016,
+          "direction": "看空",
+          "direction_hit": false,
+          "interval_hit_95": true,
+          "sig_t": 0.08523
+        },
+        {
+          "prediction_date": "2026-08-12",
+          "expiry_date": "2026-09-23",
+          "prediction_price": 4408.42,
+          "actual_price": 4287.28,
+          "actual_return_pct": -2.7479,
+          "direction": "看空",
+          "direction_hit": true,
+          "interval_hit_95": true,
+          "sig_t": 0.08108
+        },
+        {
+          "prediction_date": "2026-09-24",
+          "expiry_date": "2026-11-05",
+          "prediction_price": 4273.76,
+          "actual_price": 4088.8,
+          "actual_return_pct": -4.3278,
+          "direction": "看空",
+          "direction_hit": true,
+          "interval_hit_95": true,
+          "sig_t": 0.0872
+        }
+      ],
+      "note": "非重叠由预测窗口起止日期决定；样本 < 10 时一律显示样本不足，不虚构覆盖率或命中率。逐条明细与重叠检验集分开，不互相替代。"
+    },
+    "freeze_proof": {
+      "frozen_params_version": "fp-e20912ea59d5",
+      "frozen_at": "2026-12-07T17:35:52",
+      "test_evaluation_started_at": "2026-12-07T17:35:52",
+      "sequence_ok": true,
+      "fit_end_date": "2025-05-30",
+      "test_start_date": "2025-07-14",
+      "test_used_in_fit": false,
+      "note": "全部 z / prob_bases 参数在 Purged 训练集上拟合后冻结，检验集仅在冻结之后用于评估；修改检验集不得反向改变任何冻结参数。"
+    },
+    "purge_summary": {
+      "h1": {
+        "raw_train_n": 797,
+        "purged_train_n": 796,
+        "purged_n": 1,
+        "test_start_date": "2025-08-11",
+        "label_leak_after_purge": false
+      },
+      "h3": {
+        "raw_train_n": 795,
+        "purged_train_n": 792,
+        "purged_n": 3,
+        "test_start_date": "2025-08-07",
+        "label_leak_after_purge": false
+      },
+      "h7": {
+        "raw_train_n": 793,
+        "purged_train_n": 786,
+        "purged_n": 7,
+        "test_start_date": "2025-08-05",
+        "label_leak_after_purge": false
+      },
+      "h30": {
+        "raw_train_n": 777,
+        "purged_train_n": 747,
+        "purged_n": 30,
+        "test_start_date": "2025-07-14",
+        "label_leak_after_purge": false
+      }
+    },
+    "metric_meta": {
+      "test_hit_30d": {
+        "metric": "30日检验集方向命中率",
+        "value": 0.5826,
+        "sample_count": 333,
+        "valid_dir_samples": 333,
+        "stat_window": "检验集=按时间排序后 70/30 切分的后 30%（切分日 2025-05-30）",
+        "calc_rule": "对每个检验样本：pred=sign(50-score100)，若 pred*ret>0 记命中；命中数/有效方向样本数",
+        "data_source": "history/replay_report.json.by_horizon.30.test（历史K线回放技术面子模型）",
+        "param_source": "无拟合参数：score100=50+tech_score×25，tech 为确定公式输出，不涉及训练/检验拟合"
+      },
+      "test_brier_30d": {
+        "metric": "30日检验集 Brier Score",
+        "value": 0.2929,
+        "sample_count": 333,
+        "stat_window": "同上检验集（后 30% 时间段）",
+        "calc_rule": "p_up=max(0.02,0.30-tilt)/(sum)，tilt=((50-score100)/50)×0.35；Brier=mean((p_up-1[ret>0])²)",
+        "data_source": "history/replay_report.json.by_horizon.30.test",
+        "param_source": "p_up 的 0.30/0.32/0.38 与 tilt 系数 0.35 为固定经验常数，不随检验集拟合"
+      },
+      "test_cover95_30d": {
+        "metric": "30日检验集95%区间覆盖率（冻结z样本外）",
+        "value": 0.9129129129129129,
+        "sample_count": 333,
+        "stat_window": "同上检验集（后 30% 时间段）",
+        "calc_rule": "区间=spot×exp(±z95_frozen×sig_t)，z95_frozen=2.33（训练集Purged冻结），sig_t=滚动年化波动×√(h/252)；覆盖=落入区间样本数/检验样本数。理论z=1.9600 结果另存 test_cover95_theory_z",
+        "data_source": "history/replay_report.json.by_horizon.30.test",
+        "param_source": "z95_frozen=2.33 由训练样本(Purged后)拟合、检验开始前冻结，检验集未参与拟合；理论z=1.9600 对照值单独保存；sig_t 仅用 t 时刻及之前收盘序列（无前视）"
+      }
+    },
+    "note": "检验集表现不足，信号可信度已下调",
+    "generated_at": "2026-12-07T17:36:07"
+  },
+  "method": "technical-submodel walk-forward replay (70/30 time split)",
+  "limitation": "回放基于可完整重建的技术面信号；全22因子历史须靠每日save积累后样本外检验"
+}
